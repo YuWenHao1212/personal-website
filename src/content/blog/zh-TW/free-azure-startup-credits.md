@@ -2,6 +2,7 @@
 title: "獨立開發者必知：Microsoft for Startups 免費 Azure 額度申請攻略"
 description: "Microsoft for Startups 提供最高 $5,000 美元的免費 Azure credits，可用於 OpenAI API、雲端服務等。本文分享申請流程、驗證方式，以及如何最大化這些資源的價值。"
 pubDate: 2026-01-09
+updatedDate: 2026-12-03
 category: building-products
 topics: ["ai-practice"]
 tags: ["Microsoft", "Azure", "Startup", "獨立開發者", "免費資源", "OpenAI"]
@@ -34,20 +35,20 @@ heroImage: /images/blog/free-azure-startup-credits.webp
 
 大部分獨立開發者走的是 Self-Service 路徑。如果你有投資人或加速器的關係，可以走 Investor-Backed 拿到更多資源。
 
+**更新（2026 年 11 月）**：微軟的 FAQ 現在把 Self-Service 額度的兩階段寫成不一樣的金額：新的 Azure 用戶先拿到 $200（90 天），完成商業驗證後再拿到 $4,800（180 天）。總額一樣是 $5,000。下面的金額照現在的 FAQ 寫。
+
 ## 你能拿到什麼
 
 Self-Service 路徑的額度分兩階段：
 
-1. **$1,000**：申請後立即獲得，有效期 90 天
-2. **額外 $4,000**：完成 Business Verification 後獲得，有效期 180 天
+1. **$200**：申請後立即獲得，有效期 90 天
+2. **額外 $4,800**：完成 Business Verification 後獲得，有效期 180 天
 
 這些額度可以用在所有 Azure 服務，包括 Azure OpenAI Service、App Service、Blob Storage、Database 等。
 
-對於還在開發階段的產品來說，$1,000 其實很夠用了。
-
 ## 申請流程
 
-### Step 1：申請 $1,000 額度
+### Step 1：申請 $200 額度
 
 1. 前往 [Microsoft for Startups](https://www.microsoft.com/en-us/startups)
 2. 用個人 Microsoft 帳號登入（沒有的話先註冊）
@@ -57,13 +58,13 @@ Self-Service 路徑的額度分兩階段：
 
 **注意**：你必須是新的 Azure 用戶。如果已經有 Azure 訂閱，就不符合資格。
 
-### Step 2：Business Verification（解鎖 $4,000）
+### Step 2：Business Verification（解鎖 $4,800）
 
-申請後 90 天內，你可以完成 Business Verification 來解鎖額外 $4,000。
+申請後 90 天內，你可以完成 Business Verification 來解鎖額外 $4,800。
 
 流程是登入 Azure Portal，點擊驗證提示，提供公司地址、商業登記資料、產品簡述。產品簡述不用準備 pitch，簡單文字說明或附上網站連結即可。審核大約 7 個工作天。
 
-**小技巧**：如果你還沒有公司，建議先用 $1,000 開發，等 90 天快到期前再去驗證。這樣可以用滿 90 + 180 天，總共 270 天的額度。
+**小技巧**：如果你還沒有公司，建議先用 $200 開發，等 90 天快到期前再去驗證。這樣可以用滿 90 + 180 天，總共 270 天的額度。
 
 驗證需要**已註冊的法人實體**。政府機關、教育機構、顧問公司、加密貨幣挖礦不符合資格。
 
@@ -77,9 +78,9 @@ Self-Service 路徑的額度分兩階段：
 
 ## 注意事項
 
-額度有效期限要注意。$1,000 是 90 天，驗證後的 $4,000 是 180 天。過期就沒了，不能延長。所以建議有明確的產品計畫再申請。
+額度有效期限要注意。$200 是 90 天，驗證後的 $4,800 是 180 天。過期就沒了，不能延長。所以建議有明確的產品計畫再申請。
 
-如果你還沒有公司，有兩個選擇：先用 $1,000 額度開發，或者註冊一間公司來解鎖完整額度。下一篇會聊怎麼註冊美國公司。
+如果你還沒有公司，有兩個選擇：先用 $200 額度開發，或者註冊一間公司來解鎖完整額度。下一篇會聊怎麼註冊美國公司。
 
 ## 結論
 
@@ -89,4 +90,4 @@ Self-Service 路徑的額度分兩階段：
 
 ---
 
-**資料來源**：[Azure startup credits overview](https://learn.microsoft.com/en-us/azure/signups/overview)、[Microsoft for Startups 台灣官網](https://www.microsoft.com/zh-tw/startups)
+**資料來源**：[Azure startup credits overview](https://learn.microsoft.com/en-us/azure/signups/overview)、[Microsoft for Startups 台灣官網](https://www.microsoft.com/zh-tw/startups)、[Microsoft for Startups FAQ](https://learn.microsoft.com/en-us/startups/microsoft-for-startups/mfs-faqs)
