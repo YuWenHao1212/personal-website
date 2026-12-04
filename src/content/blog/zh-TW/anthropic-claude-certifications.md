@@ -14,7 +14,7 @@ relatedPosts: ["ccar-f-exam-experience.md", "claude-code-tutorial.md", "enterpri
 focusKeyphrase: "Claude 證照"
 faq:
   - question: "個人能考 Claude 證照嗎？"
-    answer: "能考，但要透過 Anthropic 的夥伴組織報名，個人 email 報不了。官方只開放 Claude Partner Network（Anthropic 給服務商的夥伴計畫）成員報名。五張都從 Anthropic 的夥伴學習平台 Partner Academy 報名，在 Pearson VUE 排考時付款。公司不是夥伴的話，實務上要取得夥伴組織的帳號。卡在這一關，可以寄信到 cert@yu-wenhao.com 問我，五張證照都可以。"
+    answer: "能考，但要透過 Anthropic 的夥伴組織報名，個人 email 報不了。官方只開放 Claude Partner Network（Anthropic 給服務商的夥伴計畫）成員報名。五張都從 Anthropic 的夥伴學習平台 Partner Academy 報名，在 Pearson VUE 排考時付款。公司不是夥伴的話，要先由公司申請加入 Claude Partner Network。"
   - question: "Claude 證照要多少錢、考多久？"
     answer: "五張的報名費是 $99 到 $175 美元，每張都考 120 分鐘。CCAO-F $99，CCDV-F 和 CCAR-F 各 $125，CCDV-P 和 CCAR-P 各 $175。題數看證照和考試日期：CCDV-P 70 題（60 題計分），CCAR-F 60 題。CCAO-F、CCDV-F、CCAR-P 12 月 7 日起是 70 題（60 題計分），12 月 6 日前考照舊版，分別是 60、53、63 題。都是選擇題，每題會寫要選幾個答案。過線分數統一是 720/1000，由 Pearson VUE 監考，線上或考場都能考。"
   - question: "五張 Claude 證照要照順序考嗎？"
@@ -368,7 +368,7 @@ RAG 在「整合」領域，要會依文件特性、查詢方式、延遲和成�
 
 ## 公司不是 Anthropic 夥伴，能考嗎？
 
-**能考，但要透過夥伴組織報名。** 五張證照都從 Partner Academy 報名、在 Pearson VUE 排考時付款。官方只開放 Claude Partner Network（Anthropic 給服務商的夥伴計畫）成員報名，個人 email 報不了。公司不是夥伴的話，實務上要取得夥伴組織的帳號。卡在這一關，[寄信到 cert@yu-wenhao.com](mailto:cert@yu-wenhao.com?subject=Claude%20%E8%AD%89%E7%85%A7%E5%A0%B1%E5%90%8D%E8%B3%87%E6%A0%BC%E8%A9%A2%E5%95%8F&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%20Claude%20%E8%AD%89%E7%85%A7%E7%9A%84%E5%A0%B1%E5%90%8D%E8%B3%87%E6%A0%BC%E3%80%82%0A%0A1.%20%E6%88%91%E6%83%B3%E8%80%83%E5%93%AA%E4%B8%80%E5%BC%B5%E3%80%81%E7%9B%AE%E5%89%8D%E7%9A%84%E6%83%85%E6%B3%81%EF%BC%88%E5%B7%A5%E4%BD%9C%E3%80%81%E7%82%BA%E4%BB%80%E9%BA%BC%E6%83%B3%E8%80%83%EF%BC%89%EF%BC%9A%0A%0A2.%20%E5%AE%98%E6%96%B9%20Exam%20Guide%20%E7%9C%8B%E9%81%8E%E4%BA%86%E5%97%8E%EF%BC%9F%0A%0A3.%20%E9%A0%90%E8%A8%88%E4%BB%80%E9%BA%BC%E6%99%82%E5%80%99%E8%80%83%EF%BC%9F%0A)，五張證照都可以問。信裡有三個問題，回答完寄出，我看完會回信。
+**能考，但要透過夥伴組織報名。** 五張證照都從 Partner Academy 報名、在 Pearson VUE 排考時付款。官方只開放 Claude Partner Network（Anthropic 給服務商的夥伴計畫）成員報名，個人 email 報不了。公司不是夥伴的話，要先由公司申請加入 Claude Partner Network。
 
 **值不值得考，看你的客戶或你想去的公司用不用 Claude。** 證照的鑑別性，最終來自它背後有沒有真實的產品和市場。這正是模型原廠這一格值得盯著的原因：它才剛剛打開。
 
@@ -383,5 +383,3 @@ RAG 在「整合」領域，要會依文件特性、查詢方式、延遲和成�
 - 太報：[iPAS 報考人數（產發署公布，2026-07-04）](https://wp.taronews.tw/2026/07/04/1202748/)
 
 ---
-
-*想考這幾張證照、卡在沒有報名管道？[寄信到 cert@yu-wenhao.com](mailto:cert@yu-wenhao.com?subject=Claude%20%E8%AD%89%E7%85%A7%E5%A0%B1%E5%90%8D%E8%B3%87%E6%A0%BC%E8%A9%A2%E5%95%8F&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%20Claude%20%E8%AD%89%E7%85%A7%E7%9A%84%E5%A0%B1%E5%90%8D%E8%B3%87%E6%A0%BC%E3%80%82%0A%0A1.%20%E6%88%91%E6%83%B3%E8%80%83%E5%93%AA%E4%B8%80%E5%BC%B5%E3%80%81%E7%9B%AE%E5%89%8D%E7%9A%84%E6%83%85%E6%B3%81%EF%BC%88%E5%B7%A5%E4%BD%9C%E3%80%81%E7%82%BA%E4%BB%80%E9%BA%BC%E6%83%B3%E8%80%83%EF%BC%89%EF%BC%9A%0A%0A2.%20%E5%AE%98%E6%96%B9%20Exam%20Guide%20%E7%9C%8B%E9%81%8E%E4%BA%86%E5%97%8E%EF%BC%9F%0A%0A3.%20%E9%A0%90%E8%A8%88%E4%BB%80%E9%BA%BC%E6%99%82%E5%80%99%E8%80%83%EF%BC%9F%0A)，信裡有三個問題，回答完寄出，我看完會回信。*

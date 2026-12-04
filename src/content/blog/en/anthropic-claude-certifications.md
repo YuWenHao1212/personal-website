@@ -16,7 +16,7 @@ focus_keyphrase: "Claude Certified Architect"
 relatedPosts: ["ccar-f-exam-experience.md", "claude-code-tutorial.md", "enterprise-ai-adoption-bottleneck.md"]
 faq:
   - question: "Can individuals take a Claude certification?"
-    answer: "Yes, but you have to register through an Anthropic partner organization; a personal email can't register. Anthropic opens registration only to members of the Claude Partner Network, its partner program for service providers. All five credentials are registered on Partner Academy, Anthropic's partner learning platform, and paid for when you schedule the exam at Pearson VUE. If your company isn't a partner, in practice you need an account through a partner organization. If you're stuck at this step, you can email me at cert@yu-wenhao.com; it covers all five credentials."
+    answer: "Yes, but you have to register through an Anthropic partner organization; a personal email can't register. Anthropic opens registration only to members of the Claude Partner Network, its partner program for service providers. All five credentials are registered on Partner Academy, Anthropic's partner learning platform, and paid for when you schedule the exam at Pearson VUE. If your company isn't a partner, it has to apply to join the Claude Partner Network first."
   - question: "How much does a Claude certification cost, and how long is the exam?"
     answer: "The five credentials cost $99 to $175, and every exam runs 120 minutes. CCAO-F is $99, CCDV-F and CCAR-F are $125 each, and CCDV-P and CCAR-P are $175 each. Question counts depend on the credential and your exam date. CCDV-P has 70 questions (60 scored) and CCAR-F has 60. CCAO-F, CCDV-F and CCAR-P have 70 questions (60 scored) from December 7; before that they follow the July version, with 60, 53 and 63. All are multiple choice, and each question states how many answers to pick. The passing score is 720 out of 1,000 for all five, and Pearson VUE proctors them online or at a test center."
   - question: "Do I have to take the five Claude certifications in order?"
@@ -366,7 +366,7 @@ For preparation, the guide recommends designing and delivering at least one end-
 
 ## My company isn't an Anthropic partner. Can I still take it?
 
-**Yes, but you register through a partner organization.** All five credentials are registered on Partner Academy and paid for when you schedule at Pearson VUE. Anthropic opens registration only to members of the Claude Partner Network, its partner program for service providers, and a personal email can't register. If your company isn't a partner, in practice you need an account through a partner organization. If that's where you're stuck, [email cert@yu-wenhao.com](mailto:cert@yu-wenhao.com?subject=Claude%20certification%20registration%20question&body=Hi%2C%20I%27d%20like%20to%20ask%20about%20registering%20for%20a%20Claude%20certification.%0A%0A1.%20Which%20one%20I%20want%20to%20take%2C%20and%20my%20situation%20%28work%2C%20why%20I%20want%20to%20take%20it%29%3A%0A%0A2.%20Have%20I%20read%20the%20official%20Exam%20Guide%3F%0A%0A3.%20When%20do%20I%20plan%20to%20sit%20the%20exam%3F%0A). It covers all five credentials, and the draft has three questions in it: answer them, send it, and I'll write back.
+**Yes, but you register through a partner organization.** All five credentials are registered on Partner Academy and paid for when you schedule at Pearson VUE. Anthropic opens registration only to members of the Claude Partner Network, its partner program for service providers, and a personal email can't register. If your company isn't a partner, it has to apply to join the Claude Partner Network first.
 
 **Whether it's worth taking depends on whether your clients, or the company you want to work for, use Claude.** A credential's weight ultimately comes from the real products and the real market behind it. That is why the model-vendor category is worth watching: it has only just opened.
 
@@ -380,5 +380,3 @@ For preparation, the guide recommends designing and delivering at least one end-
 - Pearson VUE: [Claude Certification Program](https://www.pearsonvue.com/us/en/anthropic.html)
 
 ---
-
-*Want to sit one of these exams but have no registration path? [Email cert@yu-wenhao.com](mailto:cert@yu-wenhao.com?subject=Claude%20certification%20registration%20question&body=Hi%2C%20I%27d%20like%20to%20ask%20about%20registering%20for%20a%20Claude%20certification.%0A%0A1.%20Which%20one%20I%20want%20to%20take%2C%20and%20my%20situation%20%28work%2C%20why%20I%20want%20to%20take%20it%29%3A%0A%0A2.%20Have%20I%20read%20the%20official%20Exam%20Guide%3F%0A%0A3.%20When%20do%20I%20plan%20to%20sit%20the%20exam%3F%0A). The draft has three questions in it. Answer them, send it, and I'll write back.*
