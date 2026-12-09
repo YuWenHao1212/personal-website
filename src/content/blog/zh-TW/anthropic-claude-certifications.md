@@ -16,7 +16,7 @@ faq:
   - question: "個人能考 Claude 證照嗎？"
     answer: "能考，但要透過 Anthropic 的夥伴組織報名，個人 email 報不了。官方只開放 Claude Partner Network（Anthropic 給服務商的夥伴計畫）成員報名。五張都從 Anthropic 的夥伴學習平台 Partner Academy 報名，在 Pearson VUE 排考時付款。公司不是夥伴的話，要先由公司申請加入 Claude Partner Network。"
   - question: "Claude 證照要多少錢、考多久？"
-    answer: "五張的報名費是 $99 到 $175 美元，每張都考 120 分鐘。CCAO-F $99，CCDV-F 和 CCAR-F 各 $125，CCDV-P 和 CCAR-P 各 $175。題數看證照和考試日期：CCDV-P 70 題（60 題計分），CCAR-F 60 題。CCAO-F、CCDV-F、CCAR-P 12 月 7 日起是 70 題（60 題計分），12 月 6 日前考照舊版，分別是 60、53、63 題。都是選擇題，每題會寫要選幾個答案。過線分數統一是 720/1000，由 Pearson VUE 監考，線上或考場都能考。"
+    answer: "五張的報名費是 $99 到 $175 美元，每張都考 120 分鐘。CCAO-F $99，CCDV-F 和 CCAR-F 各 $125，CCDV-P 和 CCAR-P 各 $175。題數：CCAR-F 60 題，其他四張都是 70 題（60 題計分）。都是選擇題，每題會寫要選幾個答案。過線分數統一是 720/1000，由 Pearson VUE 監考，線上或考場都能考。"
   - question: "五張 Claude 證照要照順序考嗎？"
     answer: "不用，五張都沒有先修條件，可以直接報任何一張。兩張 Professional 建議先有同一系列 Foundations 的程度：CCDV-P 的指南寫明 CCDV-F 的範圍是預設知識，CCAR-P 的新版指南對 CCAR-F 也這樣寫，但都不強制。要選哪一張，可以拿自己的工作對照官方考試指南寫的建議經驗。例如工作上常用 Claude、不寫程式的人，對應 CCAO-F。有 3 年以上系統架構或平台工程經驗，加上半年以上在正式環境用 Claude 的人，對應 CCAR-P。重考次數也按張計算，一張沒過不影響報別張。"
   - question: "Claude 證照和 Anthropic 免費課程證書有什麼不同？"
@@ -65,13 +65,13 @@ Anthropic 認證體系目前共五張。根據 Anthropic 夥伴學習平台 Part
 
 | 證照 | 題數 | 建議經驗 | 價格 | 考試指南 |
 |---|---|---|---|---|
-| [Associate - Foundations](https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification)（CCAO-F） | 70（60 計分），12/6 前 60 題 | 工作上常用 Claude，不用寫程式 | $99 | [12/6 前](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf)・[12/7 起](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
-| [Developer - Foundations](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification)（CCDV-F） | 70（60 計分），12/6 前 53 題 | 1–5 年軟體工程＋半年 Claude 實作 | $125 | [12/6 前](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf)・[12/7 起](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| [Associate - Foundations](https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification)（CCAO-F） | 70（60 計分） | 工作上常用 Claude，不用寫程式 | $99 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| [Developer - Foundations](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification)（CCDV-F） | 70（60 計分） | 1–5 年軟體工程＋半年 Claude 實作 | $125 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
 | [Developer - Professional](https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification)（CCDV-P） | 70（60 計分） | 在正式環境部署過會用工具的 agent（沒寫年資） | $175 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) |
 | [Architect - Foundations](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification)（CCAR-F） | 60 | 半年 Claude 實作（API、SDK、MCP） | $125 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) |
-| [Architect - Professional](https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification)（CCAR-P） | 70（60 計分），12/6 前 63 題 | 3 年架構或平台工程＋半年在正式環境用 Claude | $175 | [12/6 前](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf)・[12/7 起](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
+| [Architect - Professional](https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification)（CCAR-P） | 70（60 計分） | 3 年架構或平台工程＋半年在正式環境用 Claude | $175 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
 
-CCAO-F、CCDV-F、CCAR-P 從 12 月 7 日起換新版考試（[Pearson VUE 公告](https://www.pearsonvue.com/us/en/anthropic.html)），表中這三張的題數和建議經驗照新版指南寫，題數格後半是 12 月 6 日前的舊版題數。CCAR-F、CCDV-P 只有一版。70 題的考試裡有 10 題不計分，混在其他題目裡，不會標出是哪幾題。12 月 6 日前考的人照舊版準備，後面「五張各考什麼」開頭有整理怎麼挑指南，舊版配分收在每張那一節的折疊裡。
+CCAO-F、CCDV-F、CCAR-P 在 12 月 7 日換成新版考試（[Pearson VUE 公告](https://www.pearsonvue.com/us/en/anthropic.html)），表中這三張的題數和建議經驗都照新版指南寫。70 題的考試裡有 10 題不計分，混在其他題目裡，不會標出是哪幾題。
 
 ---
 
@@ -130,7 +130,7 @@ Anthropic 在 3 月的[新聞稿](https://www.anthropic.com/news/claude-partner-
 
 <figure class="fg fg-steps">
 <p class="fg-h">從報名到拿證</p>
-<div class="s"><strong>下載考試指南</strong><span>每張都有公開的指南，不用登入就能下載。換版的三張，挑跟考試日期對得上的那一份。先看考什麼、自己的經驗對不對得上。</span></div>
+<div class="s"><strong>下載考試指南</strong><span>每張都有公開的指南，不用登入就能下載。先看考什麼、自己的經驗對不對得上。</span></div>
 <div class="s"><strong>在 Partner Academy 點 Register</strong><span>用夥伴組織的帳號登入 Partner Academy，從要考的那張認證頁點 Register。</span></div>
 <div class="s"><strong>確認姓名</strong><span>報名的姓名要跟政府核發的證件完全一致。台灣身分證沒有英文姓名，實務上用護照的英文拼音。</span></div>
 <div class="s"><strong>到 Pearson VUE 排考</strong><span>選考試，再選線上監考（OnVUE）或考場、同意考試政策、選語言和時段。線上考試在考前 1 小時、考場在考前 48 小時以前都還能改期或取消，超過時限報名費不退。</span></div>
@@ -164,23 +164,14 @@ Anthropic 在 3 月的[新聞稿](https://www.anthropic.com/news/claude-partner-
 
 ## 五張各考什麼
 
-換版的三張，12 月 6 日前和 12 月 7 日起考的配分不一樣。先照考試日期確認要讀哪一份指南：
-
-<div class="fg fg-key">
-<p class="fg-h">照考試日期，讀哪一版指南</p>
-<div class="k">CCAO-F、CCDV-F、CCAR-P 在 2026-12-06 以前考：讀封面寫 Effective November 2026 的那份，題數和配分跟 7 月版一樣。</div>
-<div class="k">同樣這三張，2026-12-07 以後考：讀封面寫 Effective December 7, 2026 的那份。</div>
-<div class="k">CCAR-F、CCDV-P 只有一版，照讀現行的指南。</div>
-</div>
-
-五張的領域數不一樣：CCAO-F 6 個領域（舊版 7 個）、CCDV-F 8 個、CCDV-P 8 個、CCAR-F 5 個、CCAR-P 7 個。下面每張的長條都以 35% 為滿格，五張可以直接互相比。換版的三張，長條畫的是 12 月 7 日起的新版配分，舊版收在各節的折疊裡。
+五張的領域數不一樣：CCAO-F 6 個領域（舊版 7 個）、CCDV-F 8 個、CCDV-P 8 個、CCAR-F 5 個、CCAR-P 7 個。下面每張的長條都以 35% 為滿格，五張可以直接互相比。換版的三張，長條畫的是 12 月 7 日改版後的配分，跟舊版差在哪寫在各節裡。
 
 ### CCAO-F：最看重判斷輸出對不對
 
-[CCAO-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) 12 月 7 日起是 70 題（60 題計分）、6 個領域，配分最重的是「評估輸出與品質控管」（Output Evaluation and Quality Control），20%，比下指令的 15% 還多。給非技術職的這張，最看重判斷 Claude 的輸出對不對：抓出幻覺、捏造的引用、前後矛盾和偏誤，也要知道什麼時候該交給人複核。
+[CCAO-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) 是 70 題（60 題計分）、6 個領域，配分最重的是「評估輸出與品質控管」（Output Evaluation and Quality Control），20%，比下指令的 15% 還多。給非技術職的這張，最看重判斷 Claude 的輸出對不對：抓出幻覺、捏造的引用、前後矛盾和偏誤，也要知道什麼時候該交給人複核。
 
 <figure class="fg fg-bars">
-<p class="fg-h">CCAO-F 各領域配分（12 月 7 日起，70 題）</p>
+<p class="fg-h">CCAO-F 各領域配分（70 題）</p>
 <div class="row"><span class="l">任務定義與下指令</span><span class="bar" style="--v:43"></span><span class="n">15<small>%</small></span></div>
 <div class="row is-em"><span class="l">評估輸出與品質控管</span><span class="bar" style="--v:57"></span><span class="n">20<small>%</small></span></div>
 <div class="row"><span class="l">選功能、模型與 context</span><span class="bar" style="--v:43"></span><span class="n">15<small>%</small></span></div>
@@ -190,35 +181,16 @@ Anthropic 在 3 月的[新聞稿](https://www.anthropic.com/news/claude-partner-
 <p class="fg-note">長條以 35% 為滿格，五張證照用同一個滿格。英文原名依序是 Task Definition and Prompting／Output Evaluation and Quality Control／Capability, Model, and Context Selection／Workflow Design and Integration／Configuration and Knowledge Management／Responsible Use, Data Protection, and Governance。</p>
 </figure>
 
-這次改版，領域從 7 個變成 6 個，舊版的「排錯與優化」不再是獨立領域，找原因、改指令這類題目現在分散在下指令和設定兩個領域。新版考點多了 Skills、讓 Claude 跑程式做分析、檢視、刪除記憶和無痕對話，以及 effort 等級（Claude 回答前要想多深）的選擇。指南也寫明，題目考的是情境判斷，不考價格、context 長度、rate limit 這類公布數字。
+12 月 7 日改版後，領域從 7 個變成 6 個，舊版的「排錯與優化」不再是獨立領域，找原因、改指令這類題目現在分散在下指令和設定兩個領域。新版考點多了 Skills、讓 Claude 跑程式做分析、檢視、刪除記憶和無痕對話，以及 effort 等級（Claude 回答前要想多深）的選擇。指南也寫明，題目考的是情境判斷，不考價格、context 長度、rate limit 這類公布數字。
 
 新版指南把 AI Fluency 框架的四個能力（Delegation、Description、Discernment、Diligence）寫成每個領域的基礎。建議的準備方式，是至少設定一個 Project，放進指示、知識來源和一個處理例行工作的 Skill，再接一個工作用的資料來源，也實際檢視、編輯、刪除 Claude 的記憶。
 
-<details>
-<summary>12/6 前考：舊版配分（7 月版）</summary>
-
-12 月 6 日前考 CCAO-F，是 60 題、7 個領域，配分照 7 月版。
-
-<figure class="fg fg-bars">
-<p class="fg-h">CCAO-F 各領域配分（60 題）</p>
-<div class="row"><span class="l">下指令與執行任務</span><span class="bar" style="--v:40"></span><span class="n">14<small>%</small></span></div>
-<div class="row is-em"><span class="l">評估與驗證輸出</span><span class="bar" style="--v:60"></span><span class="n">21<small>%</small></span></div>
-<div class="row"><span class="l">選產品與模型</span><span class="bar" style="--v:34"></span><span class="n">12<small>%</small></span></div>
-<div class="row"><span class="l">流程整合與方案設計</span><span class="bar" style="--v:46"></span><span class="n">16<small>%</small></span></div>
-<div class="row"><span class="l">設定與知識管理</span><span class="bar" style="--v:34"></span><span class="n">12<small>%</small></span></div>
-<div class="row"><span class="l">治理、風險與負責任使用</span><span class="bar" style="--v:43"></span><span class="n">15<small>%</small></span></div>
-<div class="row"><span class="l">排錯與優化</span><span class="bar" style="--v:29"></span><span class="n">10<small>%</small></span></div>
-<p class="fg-note">長條以 35% 為滿格，五張證照用同一個滿格。英文原名依序是 Prompting and Task Execution／Output Evaluation and Validation／Product and Model Selection／Workflow Integration and Solution Design／Configuration and Knowledge Management／Governance, Risk, and Responsible Use／Troubleshooting and Optimization。</p>
-</figure>
-
-</details>
-
 ### CCDV-F：應用與整合降到兩成，評估題變多
 
-[CCDV-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) 12 月 7 日起同樣是 70 題（60 題計分），仍是 8 個領域，但配分攤平了。「應用與整合」（Applications and Integration）從 33.1% 降到 20%，仍是最重的一個。評估、測試與除錯從 2.6% 升到 10%，Claude Code 從 3.1% 升到 8%。
+[CCDV-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) 同樣是 70 題（60 題計分），改版後仍是 8 個領域，但配分攤平了。「應用與整合」（Applications and Integration）從 33.1% 降到 20%，仍是最重的一個。評估、測試與除錯從 2.6% 升到 10%，Claude Code 從 3.1% 升到 8%。
 
 <figure class="fg fg-bars">
-<p class="fg-h">CCDV-F 各領域配分（12 月 7 日起，70 題）</p>
+<p class="fg-h">CCDV-F 各領域配分（70 題）</p>
 <div class="row"><span class="l">Agent 與工作流程</span><span class="bar" style="--v:49"></span><span class="n">17<small>%</small></span></div>
 <div class="row is-em"><span class="l">應用與整合</span><span class="bar" style="--v:57"></span><span class="n">20<small>%</small></span></div>
 <div class="row"><span class="l">Claude Code</span><span class="bar" style="--v:23"></span><span class="n">8<small>%</small></span></div>
@@ -233,26 +205,6 @@ Anthropic 在 3 月的[新聞稿](https://www.anthropic.com/news/claude-partner-
 舊版「應用與整合」底下佔 7.4% 的軟體工程基本功（REST API、JSON 這類），新版拿掉了，舊版提到的 Strands、LangGraph、PydanticAI 這類框架也不再出現。新增的考點包括讓答案以提供的文件為根據、標出處，以及設計評估：用 LLM-as-judge（用另一個模型替答案打分數）時要先對人工標註做校準、建 golden set（一組標好正確答案的測試資料）、跑回歸測試。
 
 建議經驗是 1 到 5 年軟體工程，加上至少半年 Claude 實作。舊版寫的是「Claude 或同類 LLM」，新版只寫 Claude，一樣要會 Python 或 TypeScript。指南建議至少做出並上線一個會用工具的 Claude agent 或工作流程，裡面要有自訂工具或 MCP server（MCP 是讓 Claude 連接外部工具和資料的標準介面）、結構化輸出、prompt caching、對 golden set 跑的評估，以及用程式寫死的護欄。
-
-<details>
-<summary>12/6 前考：舊版配分（7 月版）</summary>
-
-12 月 6 日前考 CCDV-F，是 53 題，配分照 7 月版。
-
-<figure class="fg fg-bars">
-<p class="fg-h">CCDV-F 各領域配分（53 題）</p>
-<div class="row"><span class="l">Agent 與工作流程</span><span class="bar" style="--v:42"></span><span class="n">14.7<small>%</small></span></div>
-<div class="row is-em"><span class="l">應用與整合</span><span class="bar" style="--v:95"></span><span class="n">33.1<small>%</small></span></div>
-<div class="row"><span class="l">Claude Code</span><span class="bar" style="--v:9"></span><span class="n">3.1<small>%</small></span></div>
-<div class="row"><span class="l">評估、測試與除錯</span><span class="bar" style="--v:7"></span><span class="n">2.6<small>%</small></span></div>
-<div class="row"><span class="l">選模型與優化</span><span class="bar" style="--v:48"></span><span class="n">16.8<small>%</small></span></div>
-<div class="row"><span class="l">Prompt 與 context 設計</span><span class="bar" style="--v:31"></span><span class="n">11.0<small>%</small></span></div>
-<div class="row"><span class="l">資安與安全</span><span class="bar" style="--v:23"></span><span class="n">8.1<small>%</small></span></div>
-<div class="row"><span class="l">工具與 MCP</span><span class="bar" style="--v:30"></span><span class="n">10.6<small>%</small></span></div>
-<p class="fg-note">長條以 35% 為滿格，五張證照用同一個滿格。英文原名依序是 Agents and Workflows／Applications and Integration／Claude Code／Eval, Testing, and Debugging／Model Selection and Optimization／Prompt and Context Engineering／Security and Safety／Tools and MCPs。</p>
-</figure>
-
-</details>
 
 ### CCDV-P：考的是上線之後的維運
 
@@ -274,7 +226,7 @@ Anthropic 在 3 月的[新聞稿](https://www.anthropic.com/news/claude-partner-
 跟同樣叫 Developer 的 CCDV-F 放在一起看，差別最清楚：
 
 <figure class="fg fg-cols">
-<div class="c"><b>CCDV-F</b><strong>「應用與整合」佔最重，20%</strong><span>考把 Claude 寫進應用、做出來上線。Claude Code 單獨佔 8%，評估、測試與除錯佔 10%。</span><em>8 個領域・70 題（60 題計分，12/7 起）・$125</em></div>
+<div class="c"><b>CCDV-F</b><strong>「應用與整合」佔最重，20%</strong><span>考把 Claude 寫進應用、做出來上線。Claude Code 單獨佔 8%，評估、測試與除錯佔 10%。</span><em>8 個領域・70 題（60 題計分）・$125</em></div>
 <div class="c is-em"><b>CCDV-P</b><strong>可觀測性、事故處理合計 22%</strong><span>可觀測性（12%）和進階除錯與事故處理（10%）各自成一個領域，成本與延遲也獨立出來（8%）。另有一個領域專考用一群 coding agent 做軟體交付（10%）。</span><em>8 個領域・70 題（60 題計分）・$175</em></div>
 </figure>
 
@@ -308,16 +260,16 @@ CCDV-P 的指南沒有寫年資，CCDV-F、CCAR-F、CCAR-P 都寫了經驗要多
 
 指南也列了不考的東西：微調或訓練模型、embedding 模型和向量資料庫的實作細節、computer use（操作瀏覽器和桌面）、串流 API 的實作。準備時這幾塊可以先放下。
 
-CCAR-F 的指南有 42 頁，12 月 7 日起的三份新指南和 CCDV-P 的指南都是 15 到 17 頁。CCAR-F 的指南多了 4 個動手練習，範例題有 12 題，三份新指南和 CCDV-P 各 3 題。
+CCAR-F 的指南有 42 頁，12 月 7 日改版的三份新指南和 CCDV-P 的指南都是 15 到 17 頁。CCAR-F 的指南多了 4 個動手練習，範例題有 12 題，三份新指南和 CCDV-P 各 3 題。
 
 CCAR-F 我自己考過了，882 分，第一手的備考方法、考點地圖與考場實況，寫在 [CCAR-F 考試心得](/zh-TW/blog/ccar-f-exam-experience/)。
 
 ### CCAR-P：整合最重，也考治理和部署平台
 
-[CCAR-P](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) 12 月 7 日起是 70 題（60 題計分）、7 個領域，最重的是「整合」（Integration），21%。
+[CCAR-P](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) 是 70 題（60 題計分）、7 個領域，最重的是「整合」（Integration），21%。
 
 <figure class="fg fg-bars">
-<p class="fg-h">CCAR-P 各領域配分（12 月 7 日起，70 題）</p>
+<p class="fg-h">CCAR-P 各領域配分（70 題）</p>
 <div class="row"><span class="l">方案設計與架構</span><span class="bar" style="--v:51"></span><span class="n">18<small>%</small></span></div>
 <div class="row"><span class="l">模型、prompt 與 context 設計</span><span class="bar" style="--v:37"></span><span class="n">13<small>%</small></span></div>
 <div class="row is-em"><span class="l">整合</span><span class="bar" style="--v:60"></span><span class="n">21<small>%</small></span></div>
@@ -328,32 +280,13 @@ CCAR-F 我自己考過了，882 分，第一手的備考方法、考點地圖與
 <p class="fg-note">長條以 35% 為滿格，五張證照用同一個滿格。英文原名依序是 Solution Design and Architecture／Claude Models, Prompting, and Context Engineering／Integration／Evaluation, Testing, and Optimization／Governance, Safety, and Risk Management／Stakeholder Communication and Lifecycle Management／Developer Productivity and Operational Enablement。</p>
 </figure>
 
-這次改版最大的變化，是利害關係人溝通從 14% 降到 7%。整合、治理各多 2 個百分點，方案設計、評估、開發生產力各多 1 個。方案設計領域也多了一個考點：在 Anthropic API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry 之間選部署平台，再在 Messages API 迴圈、自架 Agent SDK 或 headless Claude Code、Claude Managed Agents 之間選 agent 的執行環境。
-
-<details>
-<summary>12/6 前考：舊版配分（7 月版）</summary>
-
-12 月 6 日前考 CCAR-P，是 63 題，配分照 7 月版：7 個領域都不到 20%，最重的「整合」是 19%，治理和利害關係人溝通合計 28%。
-
-<figure class="fg fg-bars">
-<p class="fg-h">CCAR-P 各領域配分（63 題）</p>
-<div class="row"><span class="l">方案設計與架構</span><span class="bar" style="--v:49"></span><span class="n">17<small>%</small></span></div>
-<div class="row"><span class="l">模型、prompt 與 context 設計</span><span class="bar" style="--v:37"></span><span class="n">13<small>%</small></span></div>
-<div class="row is-em"><span class="l">整合</span><span class="bar" style="--v:54"></span><span class="n">19<small>%</small></span></div>
-<div class="row"><span class="l">評估、測試與優化</span><span class="bar" style="--v:46"></span><span class="n">16<small>%</small></span></div>
-<div class="row"><span class="l">治理、安全與風險管理</span><span class="bar" style="--v:40"></span><span class="n">14<small>%</small></span></div>
-<div class="row"><span class="l">利害關係人溝通與生命週期管理</span><span class="bar" style="--v:40"></span><span class="n">14<small>%</small></span></div>
-<div class="row"><span class="l">開發生產力與營運支援</span><span class="bar" style="--v:20"></span><span class="n">7<small>%</small></span></div>
-<p class="fg-note">長條以 35% 為滿格，五張證照用同一個滿格。英文原名依序是 Solution Design & Architecture／Claude Models, Prompting & Context Engineering／Integration／Evaluation, Testing & Optimization／Governance, Safety & Risk Management／Stakeholder Communication & Lifecycle Management／Developer Productivity & Operational Enablement。</p>
-</figure>
-
-</details>
+12 月 7 日改版最大的變化，是利害關係人溝通從 14% 降到 7%。整合、治理各多 2 個百分點，方案設計、評估、開發生產力各多 1 個。方案設計領域也多了一個考點：在 Anthropic API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry 之間選部署平台，再在 Messages API 迴圈、自架 Agent SDK 或 headless Claude Code、Claude Managed Agents 之間選 agent 的執行環境。
 
 跟同樣叫 Architect 的 CCAR-F 放在一起看，差別最清楚：
 
 <figure class="fg fg-cols">
 <div class="c"><b>CCAR-F</b><strong>Claude Code 一個領域佔 20%</strong><span>重心在 agent 架構（27%）。</span><em>5 個領域・60 題・$125</em></div>
-<div class="c is-em"><b>CCAR-P</b><strong>治理、利害關係人溝通合計 23%</strong><span>多了這兩個 CCAR-F 沒有的領域，也要會選檢索架構和部署平台。Claude Code 的設定主要落在佔 8% 的開發生產力領域。</span><em>7 個領域・70 題（60 題計分，12/7 起）・$175</em></div>
+<div class="c is-em"><b>CCAR-P</b><strong>治理、利害關係人溝通合計 23%</strong><span>多了這兩個 CCAR-F 沒有的領域，也要會選檢索架構和部署平台。Claude Code 的設定主要落在佔 8% 的開發生產力領域。</span><em>7 個領域・70 題（60 題計分）・$175</em></div>
 </figure>
 
 多出來的兩個領域是「治理、安全與風險管理」（Governance, Safety, and Risk Management）和「利害關係人溝通與生命週期管理」（Stakeholder Communication and Lifecycle Management）。考的是護欄放在哪裡、法規遵循要用哪些架構控制，也要從需求訪談紀錄和 SLA 草稿裡挑出架構做不到的承諾，看架構決策紀錄有沒有把取捨寫清楚。

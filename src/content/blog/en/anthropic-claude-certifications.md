@@ -18,14 +18,14 @@ faq:
   - question: "Can individuals take a Claude certification?"
     answer: "Yes, but you have to register through an Anthropic partner organization; a personal email can't register. Anthropic opens registration only to members of the Claude Partner Network, its partner program for service providers. All five credentials are registered on Partner Academy, Anthropic's partner learning platform, and paid for when you schedule the exam at Pearson VUE. If your company isn't a partner, it has to apply to join the Claude Partner Network first."
   - question: "How much does a Claude certification cost, and how long is the exam?"
-    answer: "The five credentials cost $99 to $175, and every exam runs 120 minutes. CCAO-F is $99, CCDV-F and CCAR-F are $125 each, and CCDV-P and CCAR-P are $175 each. Question counts depend on the credential and your exam date. CCDV-P has 70 questions (60 scored) and CCAR-F has 60. CCAO-F, CCDV-F and CCAR-P have 70 questions (60 scored) from December 7; before that they follow the July version, with 60, 53 and 63. All are multiple choice, and each question states how many answers to pick. The passing score is 720 out of 1,000 for all five, and Pearson VUE proctors them online or at a test center."
+    answer: "The five credentials cost $99 to $175, and every exam runs 120 minutes. CCAO-F is $99, CCDV-F and CCAR-F are $125 each, and CCDV-P and CCAR-P are $175 each. CCAR-F has 60 questions; the other four have 70 (60 scored). All are multiple choice, and each question states how many answers to pick. The passing score is 720 out of 1,000 for all five, and Pearson VUE proctors them online or at a test center."
   - question: "Do I have to take the five Claude certifications in order?"
     answer: "No. None of the five has a prerequisite, so you can register for any of them directly. The two Professional exams recommend the matching Foundations level first: the CCDV-P guide treats the CCDV-F scope as assumed knowledge, and the new CCAR-P guide says the same of CCAR-F, but neither requires it. To choose, compare your work with the recommended experience in each official Exam Guide. Someone who uses Claude at work and doesn't code matches CCAO-F. Someone with 3 or more years of systems architecture or platform engineering, plus 6 or more months of using Claude in production, matches CCAR-P. Retake limits also count per exam, so failing one doesn't affect registering for another."
   - question: "How are Claude certifications different from Anthropic's free course certificates?"
     answer: "A free certificate records that you finished an online course; the five Claude certifications are proctored, standardized exams. Anthropic's official learning platform has more than twenty free courses, and finishing one earns a completion certificate with no proctoring, no common passing standard and no Credly badge. The five certifications are proctored by Pearson VUE, scored on one global scale, and earn a Credly digital badge when you pass. When you see a headline about an 'Anthropic certificate', check which of the two it means."
 ---
 
-Anthropic offers five Claude certifications, CCAO-F, CCDV-F, CCDV-P, CCAR-F and CCAR-P, priced from $99 to $175 and proctored by Pearson VUE. They are Anthropic's official professional credentials for Claude. The first, Claude Certified Architect - Foundations, launched in March 2026. Three more followed in July, and a fifth, for senior developers, arrived in November. Three of the five switch to new exam content on December 7. All five earn a Credly digital badge and stay valid for 12 months. Each has an official Exam Guide that lists the exam's domains and what share of the questions each domain carries. None of them is the same thing as the free Claude course certificates that circulate on social media. This article covers which one to take, what each one tests, and how they differ from the free certificates.
+Anthropic offers five Claude certifications, CCAO-F, CCDV-F, CCDV-P, CCAR-F and CCAR-P, priced from $99 to $175 and proctored by Pearson VUE. They are Anthropic's official professional credentials for Claude. The first, Claude Certified Architect - Foundations, launched in March 2026. Three more followed in July, and a fifth, for senior developers, arrived in November. Three of the five moved to new exam content on December 7. All five earn a Credly digital badge and stay valid for 12 months. Each has an official Exam Guide that lists the exam's domains and what share of the questions each domain carries. None of them is the same thing as the free Claude course certificates that circulate on social media. This article covers which one to take, what each one tests, and how they differ from the free certificates.
 
 ## Model vendors have started issuing their own credentials
 
@@ -53,13 +53,13 @@ Anthropic's five Claude certifications are Associate - Foundations (CCAO-F), Dev
 
 | Credential | Questions | Recommended experience | Price | Exam Guide |
 |---|---|---|---|---|
-| [Associate - Foundations](https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification) (CCAO-F) | 70 (60 scored); 60 through Dec 6 | Uses Claude regularly at work; no coding | $99 | [Through Dec 6](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf) · [From Dec 7](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
-| [Developer - Foundations](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification) (CCDV-F) | 70 (60 scored); 53 through Dec 6 | 1–5 years of software engineering + 6+ months with Claude | $125 | [Through Dec 6](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf) · [From Dec 7](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| [Associate - Foundations](https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification) (CCAO-F) | 70 (60 scored) | Uses Claude regularly at work; no coding | $99 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| [Developer - Foundations](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification) (CCDV-F) | 70 (60 scored) | 1–5 years of software engineering + 6+ months with Claude | $125 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
 | [Developer - Professional](https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification) (CCDV-P) | 70 (60 scored) | Has deployed a tool-using agent in production (no years stated) | $175 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) |
 | [Architect - Foundations](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification) (CCAR-F) | 60 | 6+ months building with Claude (API, SDK, MCP) | $125 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) |
-| [Architect - Professional](https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification) (CCAR-P) | 70 (60 scored); 63 through Dec 6 | 3+ years of architecture or platform engineering + 6+ months with Claude in production | $175 | [Through Dec 6](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf) · [From Dec 7](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
+| [Architect - Professional](https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification) (CCAR-P) | 70 (60 scored) | 3+ years of architecture or platform engineering + 6+ months with Claude in production | $175 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
 
-CCAO-F, CCDV-F and CCAR-P switch to new exam content on December 7 ([Pearson VUE notice](https://www.pearsonvue.com/us/en/anthropic.html)). For those three, the table's question counts and recommended experience come from the new guides, and the second count is what you get if you test on or before December 6. CCAR-F and CCDV-P have one version each. Ten of the 70 questions are unscored; they're mixed in with the rest and not marked. If you test on or before December 6, prepare with the guide in effect through December 6 (its weights match the July version). The start of "What each exam covers" shows which guide to read, and each exam's section keeps the July weights in a collapsible block.
+CCAO-F, CCDV-F and CCAR-P moved to new exam content on December 7 ([Pearson VUE notice](https://www.pearsonvue.com/us/en/anthropic.html)). For those three, the table's question counts and recommended experience come from the new guides. Ten of the 70 questions are unscored; they're mixed in with the rest and not marked.
 
 ---
 
@@ -118,7 +118,7 @@ All five credentials share one set of rules: Pearson VUE proctoring online or at
 
 <figure class="fg fg-steps">
 <p class="fg-h">From registration to badge</p>
-<div class="s"><strong>Download the Exam Guide</strong><span>Every credential has a public guide that downloads without a login. For the three exams changing on December 7, pick the guide that matches your exam date. Check what the exam covers and whether your experience fits.</span></div>
+<div class="s"><strong>Download the Exam Guide</strong><span>Every credential has a public guide that downloads without a login. Check what the exam covers and whether your experience fits.</span></div>
 <div class="s"><strong>Click Register on Partner Academy</strong><span>Sign in to Partner Academy with your partner organization's account and click Register on the page of the credential you want.</span></div>
 <div class="s"><strong>Confirm your name</strong><span>The name you register with must exactly match your government-issued photo ID.</span></div>
 <div class="s"><strong>Schedule at Pearson VUE</strong><span>Choose the exam, then online proctoring (OnVUE) or a test center, accept the exam policies, and pick a language and time slot. You can reschedule or cancel up to 1 hour before an online exam, or 48 hours before a test-center exam; after that, the fee isn't refunded.</span></div>
@@ -150,35 +150,14 @@ The guides share a structure. Every exam is 120 minutes of multiple-choice quest
 
 ## What each exam covers
 
-For the three exams that change, the weights depend on whether you test by December 6 or from December 7. Check your exam date first:
-
-<div class="fg fg-key">
-<p class="fg-h">Which Exam Guide to read, by exam date</p>
-<div class="k">CCAO-F, CCDV-F or CCAR-P on or before December 6, 2026: read the guide whose cover says Effective November 2026. Its question count and weights match the July version.</div>
-<div class="k">The same three on or after December 7, 2026: read the guide whose cover says Effective December 7, 2026.</div>
-<div class="k">CCAR-F and CCDV-P have one version each: read the current guide.</div>
-</div>
-
-The five exams have different numbers of domains: CCAO-F has 6 (7 in the July version), CCDV-F 8, CCDV-P 8, CCAR-F 5 and CCAR-P 7. Every bar chart below treats 35% as a full bar, so you can compare the five directly. For the three that change, the charts show the weights from December 7, and each section keeps the July weights in a collapsible block.
-
-### What changes on December 7
-
-On December 7, CCAO-F, CCDV-F and CCAR-P move to new exams with 70 questions each (60 scored), and their domain weights shift. Each arrow below reads "through Dec 6 → from Dec 7":
-
-| Exam | Questions | What shifts |
-|---|---|---|
-| CCAO&#8209;F | 60 → 70 | 7 → 6 domains: Troubleshooting and Optimization is no longer its own domain. Output Evaluation stays the heaviest (21% → 20%). |
-| CCDV&#8209;F | 53 → 70 | Still 8 domains. Applications and Integration 33.1% → 20%. Eval, Testing, and Debugging 2.6% → 10%. Claude Code 3.1% → 8%. |
-| CCAR&#8209;P | 63 → 70 | Still 7 domains. Stakeholder Communication 14% → 7%. Integration 19% → 21%. New topic: choosing a deployment surface and an agent runtime. |
-
-The time limit (120 minutes), passing score (720) and prices stay the same. CCAR-F and CCDV-P aren't affected: each has one version.
+The five exams have different numbers of domains: CCAO-F has 6 (7 in the July version), CCDV-F 8, CCDV-P 8, CCAR-F 5 and CCAR-P 7. Every bar chart below treats 35% as a full bar, so you can compare the five directly. For the three updated on December 7, the charts show the new weights, and each section notes what changed from the July version.
 
 ### CCAO-F: most weight on judging Claude's output
 
-[CCAO-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) tests whether you can use Claude as a core work tool in a business role, without writing code: from December 7 it has 70 questions (60 scored) across 6 domains, for $99. The heaviest is Output Evaluation and Quality Control at 20%, more than the 15% for prompting. This credential for non-technical roles puts the most weight on judging whether Claude's output is right: catching hallucinations, fabricated citations, inconsistencies and bias, and knowing when to hand the work to a human reviewer.
+[CCAO-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) tests whether you can use Claude as a core work tool in a business role, without writing code: it has 70 questions (60 scored) across 6 domains, for $99. The heaviest is Output Evaluation and Quality Control at 20%, more than the 15% for prompting. This credential for non-technical roles puts the most weight on judging whether Claude's output is right: catching hallucinations, fabricated citations, inconsistencies and bias, and knowing when to hand the work to a human reviewer.
 
 <figure class="fg fg-bars">
-<p class="fg-h">CCAO-F domain weights (from Dec 7, 70 questions)</p>
+<p class="fg-h">CCAO-F domain weights (70 questions)</p>
 <div class="row"><span class="l">Task Definition and Prompting</span><span class="bar" style="--v:43"></span><span class="n">15<small>%</small></span></div>
 <div class="row is-em"><span class="l">Output Evaluation and Quality Control</span><span class="bar" style="--v:57"></span><span class="n">20<small>%</small></span></div>
 <div class="row"><span class="l">Capability, Model, and Context Selection</span><span class="bar" style="--v:43"></span><span class="n">15<small>%</small></span></div>
@@ -188,35 +167,16 @@ The time limit (120 minutes), passing score (720) and prices stay the same. CCAR
 <p class="fg-note">Bars are scaled to 35%, the same scale for all five exams.</p>
 </figure>
 
-The update cuts the domains from 7 to 6. Troubleshooting and Optimization is no longer a domain of its own: questions about working out why a prompt fell short and fixing it now sit under prompting and under configuration. New topics include Skills, having Claude run code to analyze data, reviewing and deleting memories, incognito chats, and choosing an effort level (how much thinking Claude does before it answers). The guide also says the questions test judgment in work scenarios, not recall of published figures such as pricing, context-window sizes or rate limits.
+The December 7 update cut the domains from 7 to 6. Troubleshooting and Optimization is no longer a domain of its own: questions about working out why a prompt fell short and fixing it now sit under prompting and under configuration. New topics include Skills, having Claude run code to analyze data, reviewing and deleting memories, incognito chats, and choosing an effort level (how much thinking Claude does before it answers). The guide also says the questions test judgment in work scenarios, not recall of published figures such as pricing, context-window sizes or rate limits.
 
 The new guide names the four competencies of Anthropic's AI Fluency framework (Delegation, Description, Discernment, Diligence) as the basis of every domain. Its suggested preparation: set up at least one Project with instructions, knowledge sources and a Skill for a recurring task, connect a workplace data source, and review, edit and delete Claude's memories.
 
-<details>
-<summary>Testing on or before Dec 6: the July weights</summary>
-
-On or before December 6, CCAO-F has 60 questions across 7 domains, weighted as in the July version.
-
-<figure class="fg fg-bars">
-<p class="fg-h">CCAO-F domain weights (60 questions)</p>
-<div class="row"><span class="l">Prompting and Task Execution</span><span class="bar" style="--v:40"></span><span class="n">14<small>%</small></span></div>
-<div class="row is-em"><span class="l">Output Evaluation and Validation</span><span class="bar" style="--v:60"></span><span class="n">21<small>%</small></span></div>
-<div class="row"><span class="l">Product and Model Selection</span><span class="bar" style="--v:34"></span><span class="n">12<small>%</small></span></div>
-<div class="row"><span class="l">Workflow Integration and Solution Design</span><span class="bar" style="--v:46"></span><span class="n">16<small>%</small></span></div>
-<div class="row"><span class="l">Configuration and Knowledge Management</span><span class="bar" style="--v:34"></span><span class="n">12<small>%</small></span></div>
-<div class="row"><span class="l">Governance, Risk, and Responsible Use</span><span class="bar" style="--v:43"></span><span class="n">15<small>%</small></span></div>
-<div class="row"><span class="l">Troubleshooting and Optimization</span><span class="bar" style="--v:29"></span><span class="n">10<small>%</small></span></div>
-<p class="fg-note">Bars are scaled to 35%, the same scale for all five exams.</p>
-</figure>
-
-</details>
-
 ### CCDV-F: integration down to 20%, evaluation up to 10%
 
-[CCDV-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) tests whether you can build Claude into applications and ship them: from December 7 it has 70 questions (60 scored) across 8 domains, for $125. The domains stay the same, but the weight is spread more evenly. Applications and Integration falls from 33.1% to 20% and is still the heaviest. Eval, Testing, and Debugging rises from 2.6% to 10%, and Claude Code from 3.1% to 8%.
+[CCDV-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) tests whether you can build Claude into applications and ship them: it has 70 questions (60 scored) across 8 domains, for $125. The domains stay the same, but the weight is spread more evenly. Applications and Integration falls from 33.1% to 20% and is still the heaviest. Eval, Testing, and Debugging rises from 2.6% to 10%, and Claude Code from 3.1% to 8%.
 
 <figure class="fg fg-bars">
-<p class="fg-h">CCDV-F domain weights (from Dec 7, 70 questions)</p>
+<p class="fg-h">CCDV-F domain weights (70 questions)</p>
 <div class="row"><span class="l">Agents and Workflows</span><span class="bar" style="--v:49"></span><span class="n">17<small>%</small></span></div>
 <div class="row is-em"><span class="l">Applications and Integration</span><span class="bar" style="--v:57"></span><span class="n">20<small>%</small></span></div>
 <div class="row"><span class="l">Claude Code</span><span class="bar" style="--v:23"></span><span class="n">8<small>%</small></span></div>
@@ -231,26 +191,6 @@ On or before December 6, CCAO-F has 60 questions across 7 domains, weighted as i
 The July version had a Software Engineering Foundations sub-area under Applications and Integration (7.4%, covering things like REST APIs and JSON). It's gone, and so are the frameworks it named, such as Strands, LangGraph and PydanticAI. New topics include grounding answers in supplied documents with source citations, and evaluation design. That means calibrating an LLM-as-judge (a second model that scores the answers) against human labels, building a golden set (test inputs with known correct answers), and running regression tests.
 
 Recommended experience is 1 to 5 years of software engineering plus at least 6 months with Claude. The July version said "Claude or a comparable LLM"; the new one names only Claude. Python or TypeScript is still expected. The guide recommends having built and shipped at least one tool-using Claude agent or workflow with custom tools or an MCP server (MCP, the Model Context Protocol, is a standard way to connect Claude to outside tools and data), structured outputs, prompt caching, an evaluation run against a golden set, and guardrails enforced in code.
-
-<details>
-<summary>Testing on or before Dec 6: the July weights</summary>
-
-On or before December 6, CCDV-F has 53 questions, weighted as in the July version.
-
-<figure class="fg fg-bars">
-<p class="fg-h">CCDV-F domain weights (53 questions)</p>
-<div class="row"><span class="l">Agents and Workflows</span><span class="bar" style="--v:42"></span><span class="n">14.7<small>%</small></span></div>
-<div class="row is-em"><span class="l">Applications and Integration</span><span class="bar" style="--v:95"></span><span class="n">33.1<small>%</small></span></div>
-<div class="row"><span class="l">Claude Code</span><span class="bar" style="--v:9"></span><span class="n">3.1<small>%</small></span></div>
-<div class="row"><span class="l">Eval, Testing, and Debugging</span><span class="bar" style="--v:7"></span><span class="n">2.6<small>%</small></span></div>
-<div class="row"><span class="l">Model Selection and Optimization</span><span class="bar" style="--v:48"></span><span class="n">16.8<small>%</small></span></div>
-<div class="row"><span class="l">Prompt and Context Engineering</span><span class="bar" style="--v:31"></span><span class="n">11.0<small>%</small></span></div>
-<div class="row"><span class="l">Security and Safety</span><span class="bar" style="--v:23"></span><span class="n">8.1<small>%</small></span></div>
-<div class="row"><span class="l">Tools and MCPs</span><span class="bar" style="--v:30"></span><span class="n">10.6<small>%</small></span></div>
-<p class="fg-note">Bars are scaled to 35%, the same scale for all five exams.</p>
-</figure>
-
-</details>
 
 ### CCDV-P: running Claude systems after launch
 
@@ -272,7 +212,7 @@ On or before December 6, CCDV-F has 53 questions, weighted as in the July versio
 The difference is clearest next to CCDV-F, the other Developer credential:
 
 <figure class="fg fg-cols">
-<div class="c"><b>CCDV-F</b><strong>Applications and Integration is heaviest, at 20%</strong><span>Tests writing Claude into applications and shipping them. Claude Code has its own 8% domain, and Eval, Testing, and Debugging is 10%.</span><em>8 domains · 70 questions (60 scored, from Dec 7) · $125</em></div>
+<div class="c"><b>CCDV-F</b><strong>Applications and Integration is heaviest, at 20%</strong><span>Tests writing Claude into applications and shipping them. Claude Code has its own 8% domain, and Eval, Testing, and Debugging is 10%.</span><em>8 domains · 70 questions (60 scored) · $125</em></div>
 <div class="c is-em"><b>CCDV-P</b><strong>Observability and incident response: 22% combined</strong><span>Observability (12%) and Advanced Debugging and Incident Response (10%) are separate domains, and cost and latency get one of their own (8%). Another domain covers running a fleet of coding agents for software delivery (10%).</span><em>8 domains · 70 questions (60 scored) · $175</em></div>
 </figure>
 
@@ -312,10 +252,10 @@ I took CCAR-F myself and scored 882; my prep method, domain map and test-day wal
 
 ### CCAR-P: integration heaviest, plus governance and deployment platforms
 
-[CCAR-P](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) tests whether you can design production Claude architectures and govern their safety and risk: from December 7 it has 70 questions (60 scored) across 7 domains, for $175. The heaviest is Integration, at 21%.
+[CCAR-P](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) tests whether you can design production Claude architectures and govern their safety and risk: it has 70 questions (60 scored) across 7 domains, for $175. The heaviest is Integration, at 21%.
 
 <figure class="fg fg-bars">
-<p class="fg-h">CCAR-P domain weights (from Dec 7, 70 questions)</p>
+<p class="fg-h">CCAR-P domain weights (70 questions)</p>
 <div class="row"><span class="l">Solution Design and Architecture</span><span class="bar" style="--v:51"></span><span class="n">18<small>%</small></span></div>
 <div class="row"><span class="l">Claude Models, Prompting, and Context Engineering</span><span class="bar" style="--v:37"></span><span class="n">13<small>%</small></span></div>
 <div class="row is-em"><span class="l">Integration</span><span class="bar" style="--v:60"></span><span class="n">21<small>%</small></span></div>
@@ -326,32 +266,13 @@ I took CCAR-F myself and scored 882; my prep method, domain map and test-day wal
 <p class="fg-note">Bars are scaled to 35%, the same scale for all five exams.</p>
 </figure>
 
-The biggest change is Stakeholder Communication and Lifecycle Management, cut from 14% to 7%. Integration and Governance each gain 2 points, and Solution Design, Evaluation and Developer Productivity each gain 1. Solution Design also adds a new topic: choosing where to run Claude, on the Anthropic API, Amazon Bedrock, Google Vertex AI or Microsoft Foundry. It also covers choosing the agent runtime, meaning what actually runs the agent's loop: your own Messages API loop, the Agent SDK or headless Claude Code (Claude Code run by a script, with no one at the keyboard) on your own servers, or Claude Managed Agents.
-
-<details>
-<summary>Testing on or before Dec 6: the July weights</summary>
-
-On or before December 6, CCAR-P has 63 questions, weighted as in the July version: every domain is under 20%, the heaviest (Integration) is 19%, and governance plus stakeholder communication total 28%.
-
-<figure class="fg fg-bars">
-<p class="fg-h">CCAR-P domain weights (63 questions)</p>
-<div class="row"><span class="l">Solution Design & Architecture</span><span class="bar" style="--v:49"></span><span class="n">17<small>%</small></span></div>
-<div class="row"><span class="l">Claude Models, Prompting & Context Engineering</span><span class="bar" style="--v:37"></span><span class="n">13<small>%</small></span></div>
-<div class="row is-em"><span class="l">Integration</span><span class="bar" style="--v:54"></span><span class="n">19<small>%</small></span></div>
-<div class="row"><span class="l">Evaluation, Testing & Optimization</span><span class="bar" style="--v:46"></span><span class="n">16<small>%</small></span></div>
-<div class="row"><span class="l">Governance, Safety & Risk Management</span><span class="bar" style="--v:40"></span><span class="n">14<small>%</small></span></div>
-<div class="row"><span class="l">Stakeholder Communication & Lifecycle Management</span><span class="bar" style="--v:40"></span><span class="n">14<small>%</small></span></div>
-<div class="row"><span class="l">Developer Productivity & Operational Enablement</span><span class="bar" style="--v:20"></span><span class="n">7<small>%</small></span></div>
-<p class="fg-note">Bars are scaled to 35%, the same scale for all five exams.</p>
-</figure>
-
-</details>
+The biggest change in the December 7 update is Stakeholder Communication and Lifecycle Management, cut from 14% to 7%. Integration and Governance each gain 2 points, and Solution Design, Evaluation and Developer Productivity each gain 1. Solution Design also adds a new topic: choosing where to run Claude, on the Anthropic API, Amazon Bedrock, Google Vertex AI or Microsoft Foundry. It also covers choosing the agent runtime, meaning what actually runs the agent's loop: your own Messages API loop, the Agent SDK or headless Claude Code (Claude Code run by a script, with no one at the keyboard) on your own servers, or Claude Managed Agents.
 
 The difference is clearest next to CCAR-F, the other Architect credential:
 
 <figure class="fg fg-cols">
 <div class="c"><b>CCAR-F</b><strong>Claude Code gets a 20% domain</strong><span>The center of gravity is agent architecture (27%).</span><em>5 domains · 60 questions · $125</em></div>
-<div class="c is-em"><b>CCAR-P</b><strong>Governance and stakeholder communication: 23% combined</strong><span>Two domains CCAR-F doesn't have, plus choosing retrieval architectures and deployment platforms. Claude Code configuration mostly sits in the 8% developer productivity domain.</span><em>7 domains · 70 questions (60 scored, from Dec 7) · $175</em></div>
+<div class="c is-em"><b>CCAR-P</b><strong>Governance and stakeholder communication: 23% combined</strong><span>Two domains CCAR-F doesn't have, plus choosing retrieval architectures and deployment platforms. Claude Code configuration mostly sits in the 8% developer productivity domain.</span><em>7 domains · 70 questions (60 scored) · $175</em></div>
 </figure>
 
 The two added domains are Governance, Safety, and Risk Management and Stakeholder Communication and Lifecycle Management. They cover where guardrails go and which architectural controls satisfy a compliance obligation. They also ask you to spot commitments in discovery notes or a draft SLA (the service-level agreement promised to the client) that the architecture can't meet, and to check whether an architecture decision record (the document recording why a design was chosen) spells out its trade-offs.
