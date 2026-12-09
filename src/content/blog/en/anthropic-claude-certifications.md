@@ -2,7 +2,7 @@
 title: "Claude Certified Architect & Anthropic's 5 Certifications: Cost, Format, and How to Register (2026)"
 description: "Anthropic's Claude certifications now come in five: CCAO-F, CCDV-F, CCDV-P, CCAR-F and CCAR-P, $99 to $175, proctored by Pearson VUE. Three switch to new exams on December 7. Domain weights and recommended experience for each, from the official Exam Guides, plus a flowchart for picking one and how registration works today."
 pubDate: 2026-07-20
-updatedDate: 2026-11-18
+updatedDate: 2026-12-09
 category: building-products
 topics: ["ai-practice"]
 tags: ["Anthropic certification", "Claude certification", "Claude Certified Architect", "CCAR-F", "CCAO-F", "CCDV-P", "AI certification"]

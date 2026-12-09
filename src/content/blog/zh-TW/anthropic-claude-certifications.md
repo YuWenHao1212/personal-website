@@ -2,7 +2,7 @@
 title: "Claude 證照是什麼？Anthropic 五張官方認證怎麼考、和免費證書差在哪"
 description: "Claude 證照目前有五張：CCAO-F、CCDV-F、CCDV-P、CCAR-F、CCAR-P，$99 到 $175、Pearson VUE 監考，其中三張 12 月 7 日換新版。照官方考試指南整理每張的配分和建議經驗，一張流程圖幫你選該考哪一張，再走一遍現行的報名流程。"
 pubDate: 2026-07-20
-updatedDate: 2026-11-18
+updatedDate: 2026-12-09
 category: building-products
 topics: ["ai-practice"]
 tags: ["Anthropic 認證", "Claude 證照", "CCAR-F", "CCAO-F", "CCDV-P", "AI 證照", "iPAS", "企業 AI"]
