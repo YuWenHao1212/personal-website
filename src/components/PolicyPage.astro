@@ -60,7 +60,7 @@ const { title, description, heading, updated } = Astro.props;
     margin: 0 0 var(--space-4);
   }
   .pv dl {
-    margin: 0;
+    margin: 0 0 var(--space-5);
   }
   .pv dt {
     margin-top: var(--space-4);
@@ -71,6 +71,7 @@ const { title, description, heading, updated } = Astro.props;
     margin: var(--space-1) 0 0;
   }
   .pv a {
+    white-space: nowrap;
     color: var(--terra-deep);
     text-decoration: underline;
     text-underline-offset: 0.2em;
