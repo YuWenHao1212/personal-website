@@ -580,6 +580,8 @@ const endX = 0.965;
           </label>
         </div>
 
+        {/* Told before the data is sent: who, what for, where, who else sees it, what happens if left empty. Full text: privacy.astro. */}
+        <p class="su-pv">這些資料由余文皓收集，用來辦理報名、收款、課前聯絡和準備餐點，放在我租用的主機（日本東京），課程結束後保存 2 年，付款紀錄 5 年。刷卡由 Stripe 處理；從推薦連結報名的，推薦人看得到你的姓名、付款日期和金額。標 * 的沒填就沒辦法報名。幫別人報名，請先跟對方說一聲。想查詢、更正或刪除，寫信給我就可以，細節在<a href="/zh-TW/privacy/" target="_blank">隱私權政策</a>。</p>
         <p class="su-avail" id="availability-inline" hidden></p>
         <button type="submit" class="su-go" id="submit-btn"><span data-label>送出報名</span><b aria-hidden="true">→</b></button>
         <p class="su-after">送出後我會透過 LINE 或 email 主動與你聯繫</p>
@@ -621,6 +623,7 @@ const endX = 0.965;
           <a href="https://www.linkedin.com/in/hence/" target="_blank" rel="noopener me">LinkedIn</a>
           <a href="https://www.facebook.com/wenhao.yu.116026" target="_blank" rel="noopener me">Facebook</a>
           <a href="mailto:mail@yu-wenhao.com">Email</a>
+          <a href="/zh-TW/privacy/">隱私權政策</a>
         </span>
       </p>
     </section>
@@ -2640,6 +2643,16 @@ const endX = 0.965;
   }
   .su-go:hover b {
     transform: translateX(6px);
+  }
+  .su-pv {
+    margin-top: var(--space-6);
+    font-size: var(--t-caption);
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  .wp .su-pv a {
+    color: var(--terra-deep);
+    border-bottom: 1px solid currentColor;
   }
   .su-after {
     margin-top: var(--space-4);

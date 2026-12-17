@@ -465,7 +465,7 @@ const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
           <button type="submit">訂閱 <b aria-hidden="true">→</b></button>
         </form>
         {/* 10/18 draft (critique P1: no reassurance at the moment of commitment). Kit puts an unsubscribe link in every letter. */}
-        <p class="nl-note">隨時可以退訂。</p>
+        <p class="nl-note">Email 只用來寄電子報，由 Kit 這家服務保管和寄送。<span class="nb">隨時可以退訂。</span><a href="/zh-TW/privacy/">隱私權政策</a></p>
 
         <ul class="co-way">
           <li>
@@ -485,6 +485,7 @@ const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
           <a href="https://www.linkedin.com/in/hence/" target="_blank" rel="noopener me">LinkedIn</a>
           <a href="https://www.facebook.com/wenhao.yu.116026" target="_blank" rel="noopener me">Facebook</a>
           <a href="mailto:mail@yu-wenhao.com">Email</a>
+          <a href="/zh-TW/privacy/">隱私權政策</a>
           {/* 10/9: the author enters the admin pages from the bottom of the home page. The shared footer (which carried this link)
               is hidden on this page, so the link lives here — on the home page only, at his word. */}
           <a href="/admin/workshop/" rel="nofollow">Admin</a>
@@ -1847,6 +1848,10 @@ const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
     color: var(--dawn);
   }
   /* 10/18: one line of reassurance under the field */
+  .hp .nl-note a {
+    margin-left: 0.6em;
+    border-bottom: 1px solid currentColor;
+  }
   .nl-note {
     position: relative;
     margin: var(--space-3) 0 0;

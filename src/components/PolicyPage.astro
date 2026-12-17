@@ -1,0 +1,78 @@
+---
+// The frame of the privacy page, shared by its two languages: a narrow reading column on paper.
+// The text lives in pages/zh-TW/privacy.astro and pages/en/privacy.astro. Change both together.
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  updated: string;
+}
+
+const { title, description, heading, updated } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="pv">
+    <header>
+      <h1>{heading}</h1>
+      <p class="pv-date">{updated}</p>
+    </header>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .pv {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: var(--space-section) var(--gx);
+    color: var(--text);
+    font-size: var(--t-body);
+    line-height: 1.9;
+  }
+  .pv h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t-h1);
+    font-weight: var(--w-light);
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .pv .pv-date {
+    margin: var(--space-3) 0 var(--space-6);
+    font-family: var(--mono);
+    font-size: var(--t-label);
+    color: var(--muted);
+  }
+  .pv h2 {
+    margin: var(--space-7) 0 var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--hair);
+    font-family: var(--serif);
+    font-size: var(--t-h3);
+    font-weight: var(--w-regular);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .pv p {
+    margin: 0 0 var(--space-4);
+  }
+  .pv dl {
+    margin: 0;
+  }
+  .pv dt {
+    margin-top: var(--space-4);
+    font-weight: var(--w-strong);
+    color: var(--ink);
+  }
+  .pv dd {
+    margin: var(--space-1) 0 0;
+  }
+  .pv a {
+    color: var(--terra-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>
