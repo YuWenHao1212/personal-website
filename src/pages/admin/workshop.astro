@@ -60,11 +60,7 @@ const WORKSHOP_SESSIONS = adminSessions();
 
   <script define:vars={{ WORKSHOP_SESSIONS }}>
     let currentSession = WORKSHOP_SESSIONS[0].id;
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
+    const escapeHtml = (str) => window.__admin.esc(str);
 
     function formatDate(iso) {
       return new Date(iso).toLocaleString('zh-TW', {
@@ -91,8 +87,11 @@ const WORKSHOP_SESSIONS = adminSessions();
       }
     }
 
-    // Expose for inline onclick handlers
-    window.__workshopCopy = copyToClipboard;
+    // One listener for every copy button; the text to copy is in the button's data-copy.
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest?.('button[data-copy]');
+      if (btn) copyToClipboard(btn.dataset.copy, btn);
+    });
 
     function statusBadge(booking) {
       // Refunded takes priority over paid status
@@ -173,7 +172,7 @@ const WORKSHOP_SESSIONS = adminSessions();
           : '';
 
         const receiptLink = b.stripe_receipt_url
-          ? `<a href="${b.stripe_receipt_url}" target="_blank" rel="noopener" class="text-xs text-accent hover:underline">查看收據 →</a>`
+          ? `<a href="${escapeHtml(b.stripe_receipt_url)}" target="_blank" rel="noopener" class="text-xs text-accent hover:underline">查看收據 →</a>`
           : '';
 
         const companionsBlock = b.companions_info ? `
@@ -233,21 +232,21 @@ const WORKSHOP_SESSIONS = adminSessions();
                   <span class="text-ink-400 text-xs">Email</span>
                   <div class="text-ink-900 truncate">${emailEsc}</div>
                 </div>
-                <button type="button" onclick="window.__workshopCopy('${emailEsc}', this)" class="flex-shrink-0 px-2 py-1 text-xs bg-white border border-cream-300 text-ink-600 rounded hover:bg-cream-100 transition">複製</button>
+                <button type="button" data-copy="${emailEsc}" class="flex-shrink-0 px-2 py-1 text-xs bg-white border border-cream-300 text-ink-600 rounded hover:bg-cream-100 transition">複製</button>
               </div>
               <div class="flex items-start justify-between gap-2 bg-cream-50 rounded p-2">
                 <div class="min-w-0 flex-1">
                   <span class="text-ink-400 text-xs">LINE ID</span>
                   <div class="text-ink-900 truncate">${lineEsc}</div>
                 </div>
-                <button type="button" onclick="window.__workshopCopy('${lineEsc}', this)" class="flex-shrink-0 px-2 py-1 text-xs bg-white border border-cream-300 text-ink-600 rounded hover:bg-cream-100 transition">複製</button>
+                <button type="button" data-copy="${lineEsc}" class="flex-shrink-0 px-2 py-1 text-xs bg-white border border-cream-300 text-ink-600 rounded hover:bg-cream-100 transition">複製</button>
               </div>
               <div class="flex items-start justify-between gap-2 bg-cream-50 rounded p-2">
                 <div class="min-w-0 flex-1">
                   <span class="text-ink-400 text-xs">電話</span>
                   <div class="text-ink-900 truncate">${phoneEsc || '—'}</div>
                 </div>
-                ${phoneEsc ? `<button type="button" onclick="window.__workshopCopy('${phoneEsc}', this)" class="flex-shrink-0 px-2 py-1 text-xs bg-white border border-cream-300 text-ink-600 rounded hover:bg-cream-100 transition">複製</button>` : ''}
+                ${phoneEsc ? `<button type="button" data-copy="${phoneEsc}" class="flex-shrink-0 px-2 py-1 text-xs bg-white border border-cream-300 text-ink-600 rounded hover:bg-cream-100 transition">複製</button>` : ''}
               </div>
             </div>
 
@@ -266,7 +265,7 @@ const WORKSHOP_SESSIONS = adminSessions();
       const key = admin.getKey();
       if (!key) return;
 
-      fetch(`${admin.API_BASE}/api/workshop/bookings?key=${encodeURIComponent(key)}&session=${encodeURIComponent(currentSession)}`)
+      admin.api(`/api/workshop/bookings?session=${encodeURIComponent(currentSession)}`)
         .then(res => {
           if (!res.ok) throw new Error('Failed to fetch');
           return res.json();

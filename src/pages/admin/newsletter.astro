@@ -80,11 +80,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
   <script>
     const KIT_FORM_ID = '8951335';
 
-    function escapeHtml(str: string): string {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
+    const escapeHtml = (str: unknown): string => (window as any).__admin.esc(str);
 
     function renderStats(data: any) {
       const { tags, recent_subscribers } = data.data;
@@ -266,7 +262,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
       if (!key) return;
 
       try {
-        const res = await fetch(`${admin.API_BASE}/api/kit/subscribers-by-date?key=${encodeURIComponent(key)}&date=${date}&form_id=${KIT_FORM_ID}`);
+        const res = await admin.api(`/api/kit/subscribers-by-date?date=${date}&form_id=${KIT_FORM_ID}`);
         const data = await res.json();
 
         if (data.success) {
@@ -298,13 +294,13 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 
       // Load stats and trend in parallel
       // First load stats to get newsletter tag ID, then load trend filtered by tag
-      fetch(`${admin.API_BASE}/api/kit/stats?key=${encodeURIComponent(key)}`)
-        .then(r => r.json())
-        .then(statsData => {
+      admin.api('/api/kit/stats')
+        .then((r: Response) => r.json())
+        .then((statsData: any) => {
           if (statsData.success) renderStats(statsData);
-          return fetch(`${admin.API_BASE}/api/kit/trend?key=${encodeURIComponent(key)}&days=30&form_id=${KIT_FORM_ID}`).then(r => r.json());
+          return admin.api(`/api/kit/trend?days=30&form_id=${KIT_FORM_ID}`).then((r: Response) => r.json());
         })
-        .then(trendData => {
+        .then((trendData: any) => {
           if (trendData.success) renderTrend(trendData);
         })
         .catch(() => {

@@ -70,7 +70,7 @@ const title = 'Survey Dashboard';
   </section>
 
   <script>
-    const API_BASE = 'https://api.yu-wenhao.com';
+    const API_BASE = import.meta.env.DEV ? 'http://localhost:8000' : 'https://api.yu-wenhao.com';
     const SURVEY_ID = 'meeting-tool';
 
     const loginSection = document.getElementById('login-section')!;
@@ -85,15 +85,11 @@ const title = 'Survey Dashboard';
     const emptyState = document.getElementById('empty-state')!;
 
     async function fetchResponses(key: string) {
-      const url = `${API_BASE}/api/survey/responses/${SURVEY_ID}?key=${encodeURIComponent(key)}`;
-      console.log('Fetching:', url);
-      const res = await fetch(url);
-      console.log('Response status:', res.status);
-      if (!res.ok) {
-        const body = await res.text();
-        console.error('Error body:', body);
-        throw new Error(`${res.status}: ${body}`);
-      }
+      const res = await fetch(`${API_BASE}/api/survey/responses/${SURVEY_ID}`, {
+        cache: 'no-store',
+        headers: { Authorization: `Bearer ${key}` },
+      });
+      if (!res.ok) throw new Error(String(res.status));
       return res.json();
     }
 
@@ -154,8 +150,8 @@ const title = 'Survey Dashboard';
 
           try {
             const res = await fetch(
-              `${API_BASE}/api/survey/responses/${SURVEY_ID}/${encodeURIComponent(email)}/followup?key=${encodeURIComponent(key)}`,
-              { method: 'PATCH' }
+              `${API_BASE}/api/survey/responses/${SURVEY_ID}/${encodeURIComponent(email)}/followup`,
+              { method: 'PATCH', headers: { Authorization: `Bearer ${key}` } }
             );
             if (res.ok) {
               target.outerHTML = `<span class="text-green-600 text-xs font-medium">已寄</span>`;
@@ -170,9 +166,7 @@ const title = 'Survey Dashboard';
     }
 
     function escapeHtml(str: string) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+      return str.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
     }
 
     loginBtn.addEventListener('click', async () => {
