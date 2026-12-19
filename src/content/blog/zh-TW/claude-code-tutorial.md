@@ -93,6 +93,8 @@ Code 查到的也比較細。Claude 那一邊告訴我記憶體快滿了、哪�
 
 最新價格看[官方方案頁](https://claude.com/pricing)。
 
+各方案差在哪、公司要不要買 Team 方案，看[Claude 方案怎麼選](https://confluence-partners.ai/insights/claude-plans/)這篇。
+
 ---
 
 ## 安裝 Claude Code
