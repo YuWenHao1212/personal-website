@@ -1,0 +1,34 @@
+/* 線上分享 preset（2026-09-30，CCAR-F 讀書會 s01 起）
+   用法：index.html 加 <link rel="stylesheet" href="assets/presets/online.css">
+         放在 deck.css 之後、deck-local.css 之前，deck-local 仍可覆寫。
+   為什麼：線上課學員看的是 Meet／Teams 分享後的畫面，筆電視窗約 1280 寬 → 紙張縮到 2/3。
+   22px 底線是現場投影的標準，分享後剩約 15px。這裡把最小字拉到 28（分享後約 19），內文 28→34。
+   check-layout 讀 --deck-min-font，套了這個檔就用 28 擋。
+   ⚠️ 只放大字，不動間距 token；塞不下照規則 4 拆頁，不縮字。 */
+:root{
+  --deck-min-font:28px;
+  --deck-t-body:34px;
+  --deck-t-caption:28px;
+  --deck-t-eyebrow:28px;
+}
+/* deck.css 裡寫死、低於新底線的字級（ISS-285 第二層改 token 之前，先在這裡一條條覆寫） */
+.lede{font-size:34px}
+.cover .meta{font-size:28px}
+table{font-size:34px}
+table.loose{font-size:38px}
+table.loose thead th{font-size:28px}
+.d-row .t small{font-size:30px}
+.d-row .meta{font-size:28px}
+.scale{font-size:28px}
+ul.plain.loose li{font-size:38px}
+.slide.quote .qby{font-size:28px}
+.note{font-size:32px}
+.instr p{font-size:30px}
+.reply .bubble{font-size:30px}
+.dl-row .lab,.dl-row .m,.dl-row .go{font-size:28px}
+.stair .tag,.stair .who{font-size:28px}
+.slide.closing .contact{font-size:28px}
+.todo{font-size:28px}
+/* 字放大後 agenda 列會擠出頁面：只收列距（34→24），字級不動 */
+.d-rows{margin-top:28px}
+.d-row{padding:24px 0}

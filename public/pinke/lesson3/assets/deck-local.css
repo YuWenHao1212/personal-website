@@ -1,0 +1,363 @@
+/* 品客第 3 堂（12/22）的特例。版型照 E哥 AIU deck（cohort-4 huang-shiyi-aiu）的卡片、步驟、指令元件。 */
+.slide.deep{background:var(--paper-deep)}
+.slide.deep .card{background:var(--paper)}
+.sheet>p,.card p,.col p,.row p,.nstep p{margin:0}
+.lede{margin-top:0}
+.small{font-size:24px;line-height:1.5;color:var(--muted)}
+.slide h3{font-family:var(--serif);font-weight:400}
+.punch{font-size:44px;line-height:1.35;max-width:none;border-top:var(--rule) solid var(--ink);padding-top:24px;margin-top:auto}
+.row{display:flex;gap:32px}
+.col{display:flex;flex-direction:column;gap:24px}
+.card{flex:1;background:var(--paper-deep);border-top:3px solid var(--ink);padding:32px 32px 36px;display:flex;flex-direction:column;gap:16px}
+.card.hi{background:var(--terra-bg);border-top-color:var(--terra)}
+.card .cnum{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:3px;color:var(--terra)}
+.card .txt{font-size:28px;line-height:1.55;color:var(--ink)}
+.card .cn{font-size:24px;line-height:1.5;color:var(--muted)}
+.card h3{font-size:44px;line-height:1.3}
+table{font-size:26px}
+.nstep{display:flex;gap:28px;align-items:flex-start}
+.nstep .n{font-family:var(--brand);font-weight:700;font-size:44px;color:var(--terra);width:70px;flex-shrink:0;line-height:1.1}
+.cmd{display:flex;gap:40px;align-items:center;border-top:1px solid var(--hairline);padding:22px 0}
+.cmd .code{font-family:var(--mono);font-size:32px;color:var(--terra-deep);width:520px;flex-shrink:0}
+.cmd .what{font-size:30px}
+.path{font-family:var(--mono);font-size:24px;line-height:1.5;color:var(--ink)}
+.arrow{width:64px;height:32px;background:var(--terra);flex-shrink:0}
+.folder{font-family:var(--mono);font-size:26px;line-height:1.7;background:var(--paper);border-left:4px solid var(--terra);padding:24px 32px;color:var(--ink)}
+.folder .hl{color:var(--terra-deep)}
+.copybox .body{font-size:28px}
+/* 講者備註：投影片上不顯示，按 N 開備註視窗 */
+aside.spk{display:none}
+#spk{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#241B18;color:#F3ECE1;font:18px/1.6 'Noto Sans TC',sans-serif;padding:16px 28px;display:none;z-index:50}
+#spk.open{display:block}
+.tight td,.tight tbody th{padding:9px 22px 9px 0}
+.sheet>.punch{margin-top:auto}
+
+
+/* 六個問題表：防護那一列上底色；「你對會員說過的話」標色 */
+tr.hirow td{background:var(--terra-bg)}
+td em.ac{font-style:normal;color:var(--terra-deep)}
+.copybox .body{white-space:pre-wrap}
+
+/* 六個問題的地圖（assets/map.js 畫的 SVG） */
+.map svg{width:100%;height:auto;display:block;overflow:visible}
+.map text{font-family:var(--deck-heading-font);fill:var(--ink)}
+.map .m-rule rect{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:10 8}
+.map .m-rule text{font-size:42px}
+.map .m-box rect{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.map .m-n{font-size:60px}
+.map .m-s{font-size:36px;fill:var(--muted)}
+.map .m-arrow path{stroke:var(--ink);stroke-width:3;fill:none}
+.map .m-arrow .m-head{fill:var(--ink);stroke:none}
+.map .m-phase path{stroke:var(--muted);stroke-width:2;stroke-dasharray:10 8}
+.map .m-phase text{font-size:34px;fill:var(--muted)}
+.map .lit rect{fill:var(--terra-bg);stroke:var(--terra);stroke-width:4}
+.map .m-rule.lit rect{fill:var(--terra-bg);stroke:var(--terra);stroke-dasharray:none}
+.map .lit text{fill:var(--terra-deep)}
+.map .m-phase.lit path{stroke:var(--terra)}
+.map .dim{opacity:.22}
+.map .step{opacity:0;transition:opacity var(--dur-slow) var(--ease)}
+.map .step.on{opacity:1}
+.map .step.dim.on{opacity:.22}
+/* 地圖頁：地圖在中間，下方一句話 */
+.slide.mapslide .map{margin-top:12px}
+/* 你問的兩件事：兩個大問句 */
+.q2{font-family:var(--deck-heading-font);font-size:64px;line-height:1.35;color:var(--deck-heading);border-top:var(--rule) solid var(--ink);padding:28px 0 8px}
+.q2 .k{display:block;font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:3px;color:var(--terra);margin-bottom:12px}
+
+/* 今天怎麼進行：四段改成上下四列，撐滿頁面 */
+#s-agenda .row{flex:1;flex-direction:column;gap:16px;margin:8px 0 24px}
+#s-agenda .card{flex:1;flex-direction:row;align-items:center;gap:40px;padding:0 44px}
+#s-agenda .card .cnum{font-size:32px;width:60px;flex-shrink:0}
+#s-agenda .card h3{font-size:52px;width:520px;flex-shrink:0}
+#s-agenda .card .txt{font-size:32px;line-height:1.5}
+
+/* 開一家店：表格放大撐滿頁面 */
+#s-store table{font-size:34px;margin-bottom:auto}
+#s-store td,#s-store th{padding-top:20px;padding-bottom:20px}
+#s-store thead th{font-size:26px}
+
+/* 健身房怎麼擋人、一件事從頭走到尾：表格放大 */
+#s-cell3 table{font-size:34px}
+#s-cell3 td{padding-top:40px;padding-bottom:40px}
+#s-cell45 table{font-size:34px}
+#s-cell45 td{padding-top:46px;padding-bottom:46px;line-height:1.45}
+#s-cell3 thead th,#s-cell45 thead th{font-size:26px}
+
+/* 要盤點的五類：五張直卡，每張上半是類別和意思，下半是健身房、網站兩個例子 */
+.kinds5{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-bottom:24px}
+.k5{background:var(--paper-deep);border-top:3px solid var(--ink);padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.k5.hi{background:var(--terra-bg);border-top-color:var(--terra)}
+.k5 .k5n{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:3px;color:var(--terra);margin:0}
+.k5 h3{font-size:50px;line-height:1.2;margin:0}
+.k5 .k5m{font-size:28px;color:var(--muted);margin:0 0 8px}
+.k5ex{border-top:1px solid var(--hairline);padding-top:16px;min-height:190px}
+.k5ex p{font-size:30px;line-height:1.45;margin:0}
+.k5ex .k5l{font-family:var(--brand);font-weight:700;font-size:22px;letter-spacing:3px;color:var(--terra);margin-bottom:6px}
+.k5.step{opacity:0;transition:opacity var(--dur-slow) var(--ease)}
+.k5.step.on{opacity:1}
+
+/* 同樣五類，各自怎麼防：卡片上緣和標籤都用強調色，跟盤點頁區分 */
+.kinds5.prot .k5{border-top-color:var(--terra)}
+.kinds5.prot .k5ex .k5l{color:var(--terra-deep)}
+.kinds5.prot .k5ex{min-height:0}
+.kinds5.prot .k5ex.web{flex:1;display:flex;flex-direction:column;gap:14px}
+.kinds5.prot .it{font-size:28px;line-height:1.35;margin:0}
+.kinds5.prot .it span{display:block;font-size:22px;line-height:1.4;color:var(--muted);margin-top:4px}
+.kinds5.prot .k5ex p{font-size:28px}
+.kinds5.prot .k5ex p.k5l{font-size:22px;margin-bottom:6px}
+
+/* AI 會不會破解我的密碼：三張卡 */
+.aipw{margin:24px 0 auto}
+.aipw .card{padding:40px 40px 44px;gap:20px}
+.aipw .card h3{font-size:50px}
+.aipw .card .txt{font-size:34px;line-height:1.55}
+.aipw .card .cn{font-size:26px;margin-top:12px}
+
+/* 半夜有人拿偷來的會員卡進門：三張卡由左到右，用箭頭連起來 */
+.flow3{display:flex;align-items:stretch;gap:0;margin-bottom:auto}
+.flow3 .fc{flex:1;background:var(--paper-deep);border-top:3px solid var(--terra);padding:36px 34px;display:flex;flex-direction:column;gap:14px}
+.flow3 .fa{width:64px;flex-shrink:0;align-self:center;height:28px;background:var(--terra);clip-path:polygon(0 35%,60% 35%,60% 0,100% 50%,60% 100%,60% 65%,0 65%);margin:0 14px}
+.flow3 .ft{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:2px;color:var(--terra);margin:0}
+.flow3 h3{font-size:48px;line-height:1.2;margin:0}
+.flow3 .fx{border-top:1px solid var(--hairline);padding-top:12px}
+.flow3 .fx p{font-size:31px;line-height:1.45;margin:0}
+.flow3 .fx p.k5l{font-family:var(--brand);font-weight:700;font-size:20px;letter-spacing:3px;color:var(--terra);margin-bottom:4px}
+.flow3 .fp{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--hairline);font-size:28px;color:var(--terra-deep)}
+
+/* 用我的工具檢查：步驟說明不要在半句斷行 */
+#s-run .instr p{max-width:none}
+#s-run .instr{margin-bottom:64px}
+#s-run .instr h3{font-size:40px}
+#s-run .instr p{font-size:30px}
+#s-run .copybox .body{font-size:34px}
+#s-run .note{font-size:28px}
+
+/* 我們用的工具：三張卡，每張三行 */
+.toolc{margin:8px 0 auto}
+.toolc .card{padding:48px 40px 56px;gap:26px}
+.toolc .card h3{font-size:50px}
+.toolc .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.toolc .tl li{font-size:32px;line-height:1.45;padding-left:28px;position:relative}
+.toolc .tl li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:12px;background:var(--terra)}
+#s-tool .plug{display:flex;align-items:baseline;gap:28px;margin:28px 0 auto;padding:22px 32px;border:2px dashed var(--terra);font-size:30px;line-height:1.4}
+#s-tool .plug .pl{font-family:var(--brand);font-weight:700;font-size:22px;letter-spacing:2px;color:var(--terra);white-space:nowrap}
+#s-tool .toolc{margin:8px 0 0}
+#s-tool .lede{margin-bottom:22px !important}
+#s-tool .toolc .card{padding:36px 40px 40px;gap:18px}
+#s-tool .toolc .tl{gap:14px}
+#s-tool .plug{margin:24px 0 auto}
+#s-tool .tl li .sub{display:block;font-size:23px;color:var(--terra);margin-top:4px;letter-spacing:1px}
+
+/* 邊等邊講細節：六列，他問的兩題反白 */
+.waitl{flex:1;flex-direction:column;gap:12px;margin:8px 0 8px}
+.waitl .card{flex:1;flex-direction:row;align-items:center;gap:36px;padding:0 44px}
+.waitl .card .cnum{font-size:28px;width:52px;flex-shrink:0}
+.waitl .card h3{font-size:42px;width:500px;flex-shrink:0}
+.waitl .card .txt{font-size:30px;line-height:1.4}
+
+/* 範例工作頁：左邊截圖，右邊三個說明 */
+.wsd{display:flex;gap:48px;align-items:flex-start;margin-top:12px}
+.wsd-shot{flex:0 0 1100px;margin:0;border:1px solid var(--hairline);box-shadow:0 12px 32px rgba(40,25,15,.12);background:#fff}
+.wsd-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--paper-deep);border-bottom:1px solid var(--hairline)}
+.wsd-bar i{width:12px;height:12px;border-radius:50%;background:var(--hairline)}
+.wsd-bar span{margin-left:12px;font-size:18px;color:var(--muted)}
+.wsd-shot img{display:block;width:100%}
+.wsd-notes{list-style:none;margin:0;padding:0;counter-reset:n;display:flex;flex-direction:column;gap:36px}
+.wsd-notes li{counter-increment:n;position:relative;padding-left:60px}
+.wsd-notes li::before{content:counter(n);position:absolute;left:0;top:-2px;width:42px;height:42px;border-radius:50%;background:var(--terra);color:#fff;font-family:var(--brand);font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+.wsd-notes b{display:block;font-size:32px;font-weight:600;margin-bottom:8px}
+.wsd-notes span{display:block;font-size:26px;line-height:1.5;color:var(--muted)}
+#s-run .instr{margin-bottom:40px}
+
+/* 先把工具裝起來：安裝 prompt 比較長，字小一點 */
+#s-install .copybox.inst .body{font-size:22px;line-height:1.6}
+#s-install .instr{margin-bottom:48px}
+#s-install .instr p{max-width:none}
+#s-install .dlbtn{display:inline-block;margin-top:20px;padding:16px 28px;background:var(--terra);color:#fff;font-size:26px;font-weight:600;text-decoration:none;border-radius:2px;white-space:nowrap}
+#s-install .dlbtn:hover{background:var(--terra-deep)}
+
+/* 第 03 段：左邊範例截圖，右邊說明 */
+.ws2{margin:8px 0 auto}
+.ws2 .wsd-shot{flex:0 0 1000px}
+.ws2 .wsd-notes{gap:30px}
+.ws2 .wsd-notes b{font-size:30px}
+.ws2 .wsd-notes span{font-size:25px}
+.ws2.r1 .wsd-shot{flex:0 0 1000px;align-self:center}
+#s-wait .waitl .card h3{width:420px}
+#s-ans1 .ws2 .wsd-shot,#s-456 .ws2 .wsd-shot{flex:0 0 800px}
+#s-ans2 .ws2,#s-m1 .ws2{align-items:center;margin:40px 0 auto}
+#s-ans2 .wsd-notes b,#s-m1 .wsd-notes b{font-size:34px}
+#s-ans2 .wsd-notes span,#s-m1 .wsd-notes span{font-size:28px}
+#s-ans2 .ws2 .wsd-shot{flex:0 0 960px}
+#s-ans1 .wsd-notes b,#s-456 .wsd-notes b,#s-answers .wsd-notes b{font-size:34px}
+#s-ans1 .wsd-notes span,#s-456 .wsd-notes span,#s-answers .wsd-notes span{font-size:28px}
+#s-answers .ws2 .wsd-shot{flex:0 0 900px}
+
+/* 第 18 頁：畫面藏了，網址還在（伺服器門口的示意圖） */
+.gt svg{width:100%;height:auto;display:block;overflow:visible}
+.gt text{font-family:var(--sans);fill:var(--ink)}
+.gt .lb{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:3px;fill:var(--muted)}
+.gt .bx{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.gt .bx.red{stroke:var(--terra);stroke-width:3}
+.gt .bar{fill:var(--hairline);opacity:.5}
+.gt .dot{fill:var(--muted);opacity:.5}
+.gt .t{font-family:var(--deck-heading-font);font-size:36px}
+.gt .t.dim{fill:var(--muted)}
+.gt .hid{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:8 7}
+.gt .strike{stroke:var(--terra);stroke-width:4}
+.gt .s{font-size:28px;fill:var(--muted)}
+.gt .s.red{fill:var(--terra-deep)}
+.gt .m{font-family:var(--mono);font-size:30px;fill:var(--terra-deep)}
+.gt .ar{stroke:var(--ink);stroke-width:3}
+.gt .ar2{stroke:var(--terra);stroke-width:4;stroke-dasharray:14 10}
+.gt .hd{fill:var(--ink)}
+.gt .hd2{fill:var(--terra)}
+.gt .gate{fill:var(--terra-bg);stroke:var(--terra);stroke-width:4}
+.gt .k{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:3px;fill:var(--terra)}
+.gt .g{font-family:var(--deck-heading-font);font-size:44px;fill:var(--terra-deep)}
+#s-token .note{font-size:28px}
+
+/* 第 19 頁：門口怎麼認出你（cookie 紙條 vs JWT 通行證） */
+.pass2{display:flex;gap:40px}
+.pass2 .pc{flex:1;background:var(--paper-deep);border-top:3px solid var(--ink);padding:28px 36px 30px;display:flex;flex-direction:column;gap:14px}
+.pass2 .pc.good{background:var(--terra-bg);border-top-color:var(--terra)}
+.pass2 .cnum{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:3px;color:var(--terra);margin:0}
+.pass2 .pc.bad .cnum{color:var(--muted)}
+.pass2 h3{font-size:44px;line-height:1.25;margin:0}
+.pass2 .pv{height:190px;display:flex;align-items:center;justify-content:center}
+.pass2 .memo{background:#F6E7A8;transform:rotate(-2deg);padding:22px 36px;box-shadow:0 6px 14px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;gap:6px}
+.pass2 .memo code{background:none;font-size:38px;color:var(--ink);padding:0}
+.pass2 .memo .ml,.pass2 .memo .mh{font-size:22px;color:var(--muted)}
+.pass2 .pcard{position:relative;width:440px;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;padding:16px 28px;display:flex;flex-direction:column;gap:2px}
+.pass2 .pcard .pt{font-family:var(--brand);font-weight:700;font-size:22px;letter-spacing:3px;color:var(--terra)}
+.pass2 .pcard .pf{font-size:28px;line-height:1.45;color:var(--ink)}
+.pass2 .pcard .pf i{font-style:normal;color:var(--muted);font-size:22px;display:inline-block;width:68px}
+.pass2 .pcard .seal{position:absolute;right:24px;bottom:22px;width:96px;height:96px;border:4px solid var(--terra);border-radius:50%;color:var(--terra);font-size:22px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg)}
+.pass2 .txt{font-size:28px;line-height:1.55;margin:0}
+.pass2 .gym{font-size:26px;line-height:1.5;color:var(--muted);margin:auto 0 0;border-top:1px solid var(--hairline);padding-top:12px}
+.pass2 .gym b{font-family:var(--brand);font-weight:700;font-size:22px;letter-spacing:2px;color:var(--terra);margin-right:14px}
+#s-pass .note{font-size:28px}
+/* 第 19 頁左邊多兩行，收緊不讓整頁縮小 */
+.pass2 .pc{padding:22px 36px 24px;gap:10px}
+.pass2 .pv{height:158px}
+.pass2 .memo{padding:16px 34px}
+.pass2 .pcard{padding:12px 28px}
+.pass2 .txt{line-height:1.5}
+#s-pass .note{margin-top:20px!important}
+.pass2 .pv{height:auto;margin:6px 0}
+.pass2 .pcard .pf{font-size:26px;line-height:1.3}
+.pass2 .pcard .seal{width:84px;height:84px;font-size:20px;bottom:18px}
+.pass2 h3{font-size:40px}
+.pass2 .pc{gap:8px}
+.pass2 .pv{margin:0}
+.pass2 .memo{padding:12px 34px}
+.pass2 .pcard .seal{width:92px;height:92px;font-size:22px;bottom:14px}
+
+/* 授權頁：同一套 .gt 圖，加幾個元件 */
+.gt .m .big{font-size:40px;font-weight:700;fill:var(--terra)}
+.gt .cut{fill:var(--paper-deep)}
+.gt .x{font-size:44px;font-weight:700;fill:var(--terra)}
+#s-authz .gate+.k{font-size:24px}
+#s-authz .gt .g{font-size:36px}
+
+/* 門被突破了，資料還守得住嗎：三層卡 */
+.flow3.layers{margin:8px 0 auto}
+.flow3.layers .fc{padding:30px 32px;gap:12px}
+.flow3.layers .fc.hi{background:var(--terra-bg)}
+.flow3.layers .fx p.k5l{font-size:22px}
+.flow3.layers .tech{font-family:var(--mono);font-size:24px;color:var(--muted);margin:4px 0 0}
+.flow3.layers .fp{font-size:26px;line-height:1.45}
+
+/* 第 6 頁：小字調到 22px 後收一點間距，不讓整頁縮小 */
+#s-cells .kinds5{margin-bottom:6px}
+#s-cells .lede{margin-bottom:16px!important}
+
+/* 手環為什麼只給當天有效：兩張卡＋一條時間線 */
+.rn2{display:flex;gap:40px}
+.rn2 .pc{flex:1;background:var(--paper);border-top:3px solid var(--ink);padding:26px 36px 28px;display:flex;flex-direction:column;gap:10px}
+.rn2 .pc.hi{background:var(--terra-bg);border-top-color:var(--terra)}
+.rn2 .cnum{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:2px;color:var(--terra);margin:0}
+.rn2 h3{font-size:44px;line-height:1.25;margin:0 0 4px}
+.rn2 .ln{font-size:30px;line-height:1.45;margin:0}
+.rn2 .ln b{font-family:var(--brand);font-weight:700;font-size:22px;letter-spacing:2px;color:var(--muted);display:inline-block;width:110px}
+.tl{display:flex;align-items:stretch;margin-top:28px}
+.tl .tc{flex:1;border-top:3px solid var(--terra);padding:14px 4px 0}
+.tl .tc p{font-size:28px;line-height:1.45;margin:0}
+.tl .tc .tt{font-family:var(--mono);font-size:26px;color:var(--terra-deep);margin-bottom:4px}
+.tl .ta{width:40px;flex-shrink:0;align-self:center;height:22px;background:var(--terra);clip-path:polygon(0 35%,60% 35%,60% 0,100% 50%,60% 100%,60% 65%,0 65%);margin:0 12px}
+#s-renew .note{font-size:28px}
+
+/* 會來敲門的，有三種：三張卡 */
+.kn3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:auto}
+.kn3 .fc{background:var(--paper-deep);border-top:3px solid var(--ink);padding:26px 32px 28px;display:flex;flex-direction:column;gap:12px}
+.kn3 .fc.hi{background:var(--terra-bg);border-top-color:var(--terra)}
+.kn3 .ft{font-family:var(--deck-heading-font);font-size:42px;line-height:1.25;color:var(--deck-heading);margin:0 0 4px}
+.kn3 .fx{border-top:1px solid var(--hairline);padding-top:10px}
+.kn3 .fx p{font-size:28px;line-height:1.45;margin:0}
+.kn3 .fx p.k5l{font-family:var(--brand);font-weight:700;font-size:22px;letter-spacing:3px;color:var(--terra);margin-bottom:4px}
+.kn3 .tech{font-family:var(--mono);font-size:24px;color:var(--muted);margin:auto 0 0;padding-top:10px;border-top:1px solid var(--hairline)}
+.flow3.layers .fx p.two{font-size:28px;line-height:1.4}
+.flow3.layers .fx p.two+p.two{margin-top:8px}
+.flow3.layers .fx p.two b{display:block;font-family:var(--brand);font-weight:700;font-size:22px;letter-spacing:2px;color:var(--terra-deep)}
+.flow3.layers .fc{padding:24px 30px;gap:8px}
+.flow3.layers h3{font-size:42px}
+.flow3.layers .fx{padding-top:8px}
+.flow3.layers .fx p{font-size:29px;line-height:1.4}
+.flow3.layers .fp{padding-top:10px}
+
+/* 密碼只存算出來的結果：四格 */
+.hs4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-bottom:auto}
+.hs4 .hc{background:var(--paper);border-top:3px solid var(--ink);padding:24px 28px 26px;display:flex;flex-direction:column;gap:12px}
+.hs4 .hc.hi{background:var(--terra-bg);border-top-color:var(--terra)}
+.hs4 .ft{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:3px;color:var(--terra);margin:0}
+.hs4 h3{font-size:40px;line-height:1.25;margin:0}
+.hs4 .calc{background:var(--paper-deep);border:1px solid var(--hairline);padding:16px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.hs4 .hc.hi .calc{background:var(--paper)}
+.hs4 .calc p{font-family:var(--mono);font-size:28px;line-height:1.45;margin:0;color:var(--ink)}
+.hs4 .calc p b{color:var(--terra-deep);font-weight:700}
+.hs4 .calc p.db{color:var(--terra-deep)}
+.hs4 .calc .ok{color:#3c7a4a;font-weight:700}
+.hs4 .calc .no{color:var(--terra);font-weight:700}
+.hs4 .txt{font-size:28px;line-height:1.5;margin:0}
+.hs4 .calc{min-height:190px}
+.hs4 .calc p{font-size:30px}
+.hs4 .txt{font-size:30px}
+
+/* 五類分兩組 */
+.kinds5.split{grid-template-rows:auto 1fr;row-gap:14px}
+.kinds5.split .gh{font-size:26px;line-height:1.4;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:10px}
+.kinds5.split .gh b{font-family:var(--brand);font-weight:700;color:var(--ink);font-size:30px;letter-spacing:2px;margin-right:16px}
+.kinds5.split .gh.hi{border-bottom-color:var(--terra)}
+.kinds5.split .gh.hi b{color:var(--terra-deep)}
+.kinds5.split .k5{border-top-color:var(--hairline);padding:24px 24px}
+.kinds5.split .k5.hi{border-top-color:var(--terra)}
+.kinds5.split .k5 h3{font-size:44px}
+
+/* 過場句 */
+.lede.bridge{margin:-4px 0 18px;font-size:30px}
+
+/* Cloudflare */
+.cf2{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;margin-bottom:auto}
+.cfc{background:var(--paper-deep);border-top:3px solid var(--ink);padding:22px 30px 18px}
+.cfc.hi{background:var(--terra-bg);border-top-color:var(--terra)}
+.cfc .ft{font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:3px;color:var(--terra);margin:0 0 6px}
+.cfc .cr{border-top:1px solid var(--hairline);padding:9px 0}
+.cfc .cr p{font-size:29px;line-height:1.35;margin:0}
+.cfc .cr span{display:block;font-size:22px;line-height:1.4;color:var(--muted);margin-top:2px}
+.cfc .cr{padding:6px 0}
+.cfc{padding:18px 30px 14px}
+#s-cf .lede{margin-bottom:16px!important}
+
+/* 個資法五件事 */
+.law5{display:flex;flex-direction:column;gap:10px;margin-bottom:auto}
+.law5 .lr{display:grid;grid-template-columns:240px 1fr 240px;align-items:baseline;gap:28px;background:var(--paper-deep);border-left:4px solid var(--hairline);padding:14px 28px}
+.law5 .lr.hi{background:var(--terra-bg);border-left-color:var(--terra)}
+.law5 .lw{font-family:var(--brand);font-weight:700;font-size:26px;letter-spacing:2px;color:var(--terra);margin:0}
+.law5 .ld{margin:0;font-size:30px;line-height:1.4}
+.law5 .ld b{font-weight:500}
+.law5 .ld span{display:block;font-size:24px;line-height:1.45;color:var(--muted);margin-top:4px}
+.law5 .la{font-family:var(--mono);font-size:24px;color:var(--muted);margin:0;text-align:right}
+.law5.own .lr{grid-template-columns:240px 1fr 330px}
+.law5.own .la{font-family:var(--body);font-size:24px;line-height:1.4;color:var(--muted)}
+.law5.own .la .t{display:inline-block;font-style:normal;font-family:var(--brand);font-weight:700;font-size:24px;letter-spacing:1px;color:var(--ink);background:var(--paper);border:1px solid var(--hairline);padding:2px 12px;margin-right:12px}
+.law5.own .la .t.red{color:#fff;background:var(--terra);border-color:var(--terra)}

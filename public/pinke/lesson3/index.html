@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>第 3 堂：網站資安（12/22）</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/deck.css">
+<link rel="stylesheet" href="assets/deck-local.css">
+</head>
+<body>
+<div id="viewport"><div id="stage" data-pn>
+
+<!-- ══ cover ══ -->
+<section class="slide cover" id="s-cover" data-t="封面">
+  <p class="kick">CONFLUENCE PARTNERS · 2026-12-22</p>
+  <h1>網站資安的全貌：<br>六個問題</h1>
+  <p class="dek">先把網站要守的事排成一張圖，再讓 Claude Code 照這張圖，幫你的網站檢查一遍。</p>
+  <div class="meta"><span><b>品客</b> × 匯流顧問</span><span>第 3 堂 · 10:30–11:30</span></div>
+<aside class="spk">開場先確認：網站專案的資料夾在哪、Claude Code 開得起來。site-security 和 Claude Security 都在課堂上一起裝（02 段開頭），zip 從 deck 的下載按鈕拿。今天他自己打字，講師只給指令和判斷。</aside>
+</section>
+
+<!-- ══ two questions ══ -->
+<section class="slide" id="s-asked" data-t="你問的兩件事">
+<p class="eyebrow">你 11/26 在 LINE 問的</p>
+<h2>今天要回答你的兩個問題</h2>
+<div class="col" style="gap:40px;margin-top:20px">
+<p class="q2"><span class="k">第一問</span>資安要做到什麼程度？</p>
+<p class="q2"><span class="k">第二問</span>有什麼說詞，可以讓會員放心？</p>
+</div>
+<aside class="spk">他 11/26 在 LINE 問的兩件事。先不給答案：第一問在「盤點」那段回答，第二問在「規則」那段回答。</aside>
+</section>
+
+<!-- ══ agenda ══ -->
+<section class="slide" id="s-agenda" data-t="今天怎麼進行">
+<p class="eyebrow">TODAY</p>
+<h2>今天怎麼進行</h2>
+<div class="row">
+<div class="card hi in" style="--i:0"><p class="cnum">01</p><h3>一張圖看全局</h3><p class="txt">六個問題排成一條時間軸，先知道等一下工具照什麼查</p></div>
+<div class="card in" style="--i:1"><p class="cnum">02</p><h3>用我的工具檢查</h3><p class="txt">你自己在網站資料夾下指令，讓它開始檢查</p></div>
+<div class="card in" style="--i:2"><p class="cnum">03</p><h3>邊等邊講細節</h3><p class="txt">它在查的時候，一格一格看每個問題怎麼回答</p></div>
+<div class="card in" style="--i:3"><p class="cnum">04</p><h3>看結果，帶回家</h3><p class="txt">回去看工具查到什麼，剩下的格子回家一件一件修</p></div>
+</div>
+<aside class="spk">口頭帶過：先花幾分鐘看全局，再讓工具開跑；它要查十幾分鐘，我們邊等邊講細節。時間分配看節奏表。作者的網站第一次跑約 16 分鐘（含程式深度檢查）。他的網站今天也會跑深度檢查，時間差不多，看程式大小。先開跑，再講框架，不乾等。</aside>
+</section>
+
+<!-- ══ store ══ -->
+<section class="slide" id="s-store" data-t="先想像你開了一家健身房">
+<p class="eyebrow">01 · 一張圖看全局</p>
+<h2>先別管網站，想像你開了一家健身房</h2>
+<p class="lede" style="margin-bottom:30px">健身房跟你的網站一樣，手上有會員的資料。要守住它、出事也撐得過去，得回答六個問題。</p>
+<table>
+<thead><tr><th style="width:16%">六個問題</th><th style="width:40%">開一家健身房</th><th>經營一個網站</th></tr></thead>
+<tbody>
+<tr class="step" data-step="1"><td><b>1 規則</b></td><td>會員條款、「資料不外流」的承諾</td><td>隱私權政策、個資法、你對會員說過的話</td></tr>
+<tr class="step" data-step="2"><td><b>2 盤點</b></td><td>會員名單、刷卡紀錄、誰有後台帳號</td><td>收了哪些個資、用了哪些服務、金鑰放在哪</td></tr>
+<tr class="step" data-step="3"><td><b>3 防護</b></td><td>刷會員卡進門、櫃台和教練權限不同</td><td>登入、權限、資料怎麼存、Cloudflare</td></tr>
+<tr class="step" data-step="4"><td><b>4 發現</b></td><td>監視器、半夜有人刷卡會通知</td><td>登入紀錄、異常通知</td></tr>
+<tr class="step" data-step="5"><td><b>5 應變</b></td><td>會員卡被盜用：停卡、改密碼、通知會員</td><td>換金鑰、關掉出事的功能、通知會員</td></tr>
+<tr class="step" data-step="6"><td><b>6 復原</b></td><td>從備份找回會員資料、照常營業</td><td>從備份把資料救回來</td></tr>
+</tbody></table>
+<aside class="spk">一列一列按出來，每列先講健身房、再講網站。健身房跟他一樣有會員資料，比一般的店好對照。六個問題來自美國 NIST（國家標準與技術研究院）的《資安框架 2.0》，原本寫給企業和政府，這裡改成一個人經營小網站的版本。</aside>
+</section>
+
+<!-- ══ map build ══ -->
+<section class="slide mapslide" id="s-map" data-t="排成一條時間軸">
+<p class="eyebrow">01 · 一張圖看全局</p>
+<h2>把六個問題，照「出事」排成一條線</h2>
+<div class="map" data-on="all" data-build></div>
+<p class="punch">規則管全程；其他五格照出事前、出事當下、出事之後排。等一下的工具，也是照這張圖查。</p>
+<aside class="spk">按一下出一格：盤點 → 防護 → 發現 → 應變 → 復原 → 規則 → 三段時間。時間軸只是用來檢查有沒有漏，不代表要照順序做：一個上線中的網站，防護和發現每天都在做，備份也要定期做。NIST 原本畫成圓形，就是這個意思。</aside>
+</section>
+
+<!-- ══ cells overview: 盤點 ══ -->
+<section class="slide" id="s-cells" data-t="要盤點的五類">
+<p class="eyebrow">01 · 一張圖看全局 · 第 2 格盤點</p>
+<h2>要盤點的東西，一共五類</h2>
+<p class="lede" style="margin-bottom:28px">盤點就是列出你有什麼要守。每一類拿健身房和網站各舉一個例子：</p>
+<div class="kinds5">
+<div class="k5 step" data-step="1"><p class="k5n">01</p><h3>入口</h3><p class="k5m">別人進得來的地方</p><div class="k5ex"><p class="k5l">健身房</p><p>大門<br>後門<br>櫃台</p></div><div class="k5ex"><p class="k5l">網站</p><p>登入頁<br>後台<br>API</p></div></div>
+<div class="k5 hi step" data-step="2"><p class="k5n">02</p><h3>資料</h3><p class="k5m">存了誰的什麼</p><div class="k5ex"><p class="k5l">健身房</p><p>會員名單<br>電話<br>刷卡紀錄</p></div><div class="k5ex"><p class="k5l">網站</p><p>會員 Email<br>大頭照<br>密碼</p></div></div>
+<div class="k5 step" data-step="3"><p class="k5n">03</p><h3>金鑰</h3><p class="k5m">誰拿到就能用</p><div class="k5ex"><p class="k5l">健身房</p><p>大門鑰匙<br>保險櫃密碼</p></div><div class="k5ex"><p class="k5l">網站</p><p>後台密碼<br>Google 登入密鑰</p></div></div>
+<div class="k5 step" data-step="4"><p class="k5n">04</p><h3>帳號</h3><p class="k5m">網站用到的服務後台</p><div class="k5ex"><p class="k5l">健身房</p><p>會員系統後台<br>刷卡機廠商後台</p></div><div class="k5ex"><p class="k5l">網站</p><p>Cloudflare 後台<br>Google 後台<br>LINE 後台</p></div></div>
+<div class="k5 step" data-step="5"><p class="k5n">05</p><h3>程式和主機</h3><p class="k5m">靠什麼在跑</p><div class="k5ex"><p class="k5l">健身房</p><p>店面<br>門禁系統</p></div><div class="k5ex"><p class="k5l">網站</p><p>網站程式<br>用到的套件<br>主機</p></div></div>
+</div>
+<aside class="spk">一張一張按出來，每張先講意思，再舉健身房、網站的例子。帳號：網站用到的服務都有一個管理後台。別人登入了，不用碰你的程式就能動到你的網站：Cloudflare 後台能改網址指向、把網站關掉；Google、LINE 開發者後台能改「用 Google／LINE 登入」的設定，讓會員登不進來。跟金鑰的差別：金鑰是一串字，帳號是一個能登入的後台。工具開跑後第一件事就是幫他列這張表；他網站的實際內容放在後面「你的網站裡」那頁。</aside>
+</section>
+
+<!-- ══ cell 3 ══ -->
+<section class="slide" id="s-cell3" data-t="五類東西各自怎麼防">
+<p class="eyebrow">01 · 一張圖看全局 · 第 3 格防護</p>
+<h2>同樣五類，各自怎麼防</h2>
+<p class="lede" style="margin-bottom:28px">盤點列出來的每一類，都要有人擋。健身房怎麼擋，網站就怎麼擋：</p>
+<div class="kinds5 prot">
+<div class="k5 step" data-step="1"><p class="k5n">01</p><h3>入口</h3><div class="k5ex"><p class="k5l">健身房怎麼防</p><p>刷卡才進得了門<br>警衛擋可疑的人</p></div><div class="k5ex web"><p class="k5l">網站怎麼防</p><p class="it">伺服器先確認是誰<span>不是只把按鈕藏起來</span></p><p class="it">失敗太多次就擋<span>防有人一直猜密碼</span></p><p class="it">Cloudflare 先過濾<span>可疑流量進不到網站</span></p></div></div>
+<div class="k5 step" data-step="2"><p class="k5n">02</p><h3>資料</h3><div class="k5ex"><p class="k5l">健身房怎麼防</p><p>資料鎖在櫃台電腦<br>教練看不到付款</p></div><div class="k5ex web"><p class="k5l">網站怎麼防</p><p class="it">密碼存成亂碼<span>外流了也還原不回來</span></p><p class="it">會員只看得到自己的<span>別人的資料拿不到</span></p><p class="it">不需要的不收<span>沒收的就不會外流</span></p></div></div>
+<div class="k5 step" data-step="3"><p class="k5n">03</p><h3>金鑰</h3><div class="k5ex"><p class="k5l">健身房怎麼防</p><p>鑰匙只給店長<br>密碼不貼在櫃台</p></div><div class="k5ex web"><p class="k5l">網站怎麼防</p><p class="it">只放在伺服器<span>瀏覽器裡一律不放</span></p><p class="it">不寫進程式碼<span>程式碼一分享就跟著外流</span></p></div></div>
+<div class="k5 step" data-step="4"><p class="k5n">04</p><h3>帳號</h3><div class="k5ex"><p class="k5l">健身房怎麼防</p><p>後台密碼不共用<br>離職就停權</p></div><div class="k5ex web"><p class="k5l">網站怎麼防</p><p class="it">開兩步驟驗證<span>密碼被偷也登不進去</span></p><p class="it">不用的帳號關掉<span>少一個能被盜的後台</span></p></div></div>
+<div class="k5 step" data-step="5"><p class="k5n">05</p><h3>程式和主機</h3><div class="k5ex"><p class="k5l">健身房怎麼防</p><p>器材定期檢修<br>門禁系統更新</p></div><div class="k5ex web"><p class="k5l">網站怎麼防</p><p class="it">套件定期更新<span>舊版常有公開的漏洞</span></p><p class="it">打開瀏覽器防護設定<span>例如一律走 https</span></p></div></div>
+</div>
+<aside class="spk">跟上一頁同樣五張卡，上一頁講「有什麼」，這頁講「怎麼防」。一張一張按出來，先講健身房，再講網站。這些防法在後面「防護分成四塊」會照 NIST 的分法再整理一次，並查他的網站做到沒。</aside>
+</section>
+
+<!-- ══ AI and passwords ══ -->
+<section class="slide" id="s-aipw" data-t="AI 會不會破解我的密碼">
+<p class="eyebrow">01 · 一張圖看全局 · 第 3 格防護</p>
+<h2>AI 會不會破解我的密碼？</h2>
+<p class="lede" style="margin-bottom:28px">不太會。密碼用專門的方式存，破解只能硬算，AI 幫不上忙。真正常出事的是這三件：</p>
+<div class="row aipw">
+<div class="card hi step" data-step="1"><p class="cnum">01 · 對到「入口」</p><h3>權限沒管好</h3><p class="txt">伺服器沒檢查你是誰，只把按鈕藏起來</p><p class="cn">網站弱點排名第一</p></div>
+<div class="card step" data-step="2"><p class="cnum">02 · 對到「帳號」</p><h3>帳密被偷來登入</h3><p class="txt">別的網站外洩的帳密，拿來你的後台試</p><p class="cn">防法：兩步驟驗證、失敗太多次就擋</p></div>
+<div class="card step" data-step="3"><p class="cnum">03 · 對到「金鑰」</p><h3>金鑰外洩</h3><p class="txt">寫進程式碼、放在瀏覽器看得到的地方</p><p class="cn">用 AI 寫網站特別容易犯</p></div>
+</div>
+<p class="punch step" data-step="4">AI 改變的是：舊的弱點，更快被找到。</p>
+<aside class="spk">密碼用 bcrypt、argon2 這類專門的方式存，破解速度被運算量卡住，AI 幫不上。會被破解的是舊存法（MD5、沒加鹽，靠顯示卡硬算，跟 AI 無關）或會員自己設很弱的密碼。他的網站後端是 PocketBase，預設存法課前請 Claude Code 確認，不要現場憑印象講。「網站弱點排名第一」是 OWASP 前十大的「存取控制失效」。帳密被偷來登入：Verizon 每年的資料外洩調查，被偷的帳密一直是最常見的入侵方式之一。AI 讓攻擊的人找漏洞、寫釣魚信更快，AI 寫的程式也容易犯這三種錯。</aside>
+</section>
+
+<!-- ══ story 4 5 6 ══ -->
+<section class="slide" id="s-cell45" data-t="一件事從頭走到尾">
+<p class="eyebrow">01 · 一張圖看全局 · 第 4～6 格</p>
+<h2>半夜有人拿偷來的會員卡進門</h2>
+<p class="lede" style="margin-bottom:24px">一件事從發現走到復原。網站的例子：後台密碼外洩。</p>
+<div class="flow3">
+<div class="fc step" data-step="1"><p class="ft">凌晨 3:00</p><h3>4 發現</h3><div class="fx"><p class="k5l">健身房</p><p>門禁系統通知：有人刷卡</p></div><div class="fx"><p class="k5l">網站</p><p>收到陌生登入的通知</p></div><p class="fp">前提：通知要事先設好</p></div>
+<div class="fa step" data-step="2" aria-hidden="true"></div>
+<div class="fc step" data-step="2"><p class="ft">3:10</p><h3>5 應變</h3><div class="fx"><p class="k5l">健身房</p><p>停卡、換鎖、通知會員</p></div><div class="fx"><p class="k5l">網站</p><p>換密碼和金鑰<br>關掉出事的功能<br>通知會員</p></div><p class="fp">前提：步驟要事先寫好</p></div>
+<div class="fa step" data-step="3" aria-hidden="true"></div>
+<div class="fc step" data-step="3"><p class="ft">隔天</p><h3>6 復原</h3><div class="fx"><p class="k5l">健身房</p><p>清點少了什麼，照常營業</p></div><div class="fx"><p class="k5l">網站</p><p>從備份把資料救回來</p></div><p class="fp">前提：備份要事先做、試過還原</p></div>
+</div>
+<p class="punch step" data-step="4">沒有第 4 格的話，你什麼時候才會知道？</p>
+<aside class="spk">一格一格按，健身房和網站對照著講。最後那句先問他，讓他自己答：會員來抱怨的時候。所以發現要先做，不然後面兩格都來不及。下一頁回到時間軸收尾，再換他動手開跑。</aside>
+</section>
+
+<!-- ══ bridge to run ══ -->
+<section class="slide mapslide" id="s-bridge" data-t="換你的網站">
+<p class="eyebrow">01 → 02 · 從全局到你的網站</p>
+<h2>全貌看完了，換你的網站</h2>
+<div class="map" data-on="all"></div>
+<p class="punch">接下來讓工具照這張圖，一格一格查你的網站。它查的時候，我們再講細節。</p>
+<aside class="spk">回到時間軸收一下：盤點、防護、發現到復原都看過了，第 1 格規則等一下講第二個問題時再回來。然後請他把 Claude Code 打開，下一頁開跑。</aside>
+</section>
+
+<!-- ══ the tool ══ -->
+<section class="slide" id="s-tool" data-t="我們用的工具">
+<p class="eyebrow">02 · 用我的工具檢查</p>
+<h2>我們用的工具：site-security</h2>
+<p class="lede" style="margin-bottom:28px">把我自己網站的資安盤點方法，做成 Claude Code 的 skill。<br>給會用 Claude Code、但沒學過資安的人。</p>
+<div class="row toolc">
+<div class="card hi step" data-step="1"><p class="cnum">01</p><h3>它做什麼</h3><ul class="tl"><li>照時間軸的六格查網站<span class="sub">規則、盤點、防護、發現、應變、復原</span></li><li>每個發現附白話和證據</li><li>嚴重的排前面</li></ul></div>
+<div class="card step" data-step="2"><p class="cnum">02</p><h3>你拿到什麼</h3><ul class="tl"><li>盤點表：有什麼、守得如何</li><li>工作頁：每件按一個按鈕</li><li>只有你能做的，整理成清單</li></ul></div>
+<div class="card step" data-step="3"><p class="cnum">03</p><h3>它守的規矩</h3><ul class="tl"><li>第一次只看，不改任何東西</li><li>修之前先問，一次修一件</li><li>金鑰只查放對沒，不印出來</li></ul></div>
+</div>
+<div class="plug step" data-step="4"><span class="pl">＋ Anthropic 官方 plugin</span><span>有裝 Claude Security，就叫它深讀程式，找到的併進同一份盤點表</span></div>
+<p class="punch step" data-step="5">三種用法：第一次盤點、修、複查。回家隨時可以再跑一次。</p>
+<aside class="spk">skill 是 12/18 新建的，現在版本 2.6.0，已經在自己的網站和內部協作板上試跑過。Claude Security 是 Anthropic 官方的 plugin，另一組 agent 深讀程式、每個發現都會被試著推翻，一次約 5～25 分鐘、20～60 萬 token。site-security 開頭會檢查有沒有裝：有裝就在盤點中叫它掃整個程式庫，結果匯進同一份盤點表，工作頁有「程式深度檢查」一段；沒裝就照跑，工作頁註明這次沒做。今天現場裝：開跑那頁的 C、D 步驟（裝完要重開 Claude Code，掃描前他自己按 Yes）。gitleaks、osv-scanner 有裝也會用。</aside>
+</section>
+
+<!-- ══ workspace page preview ══ -->
+<section class="slide" id="s-wsdemo" data-t="工作頁長這樣">
+<p class="eyebrow">02 · 用我的工具檢查 · 範例畫面</p>
+<h2>它會打開一頁工作頁，長這樣</h2>
+<div class="wsd">
+<figure class="wsd-shot"><div class="wsd-bar"><i></i><i></i><i></i><span>範例：健身房會員網站（資料是虛構的）</span></div><img src="assets/img/ws-demo-top.png" alt="範例工作頁：左邊是輪到你的事，右邊是建議先做的三件事"></figure>
+<ol class="wsd-notes">
+<li class="step" data-step="1"><b>左邊：輪到你的事</b><span>要你決定、要你登入看、<br>要你回答，各有幾件</span></li>
+<li class="step" data-step="2"><b>中間：建議先做的三件</b><span>每件寫出事會怎樣、下一步誰做</span></li>
+<li class="step" data-step="3"><b>按鈕：修、不修、待討論</b><span>按完回 Claude Code 說一聲，<br>它照你的決定往下做</span></li>
+</ol>
+</div>
+<aside class="spk">畫面是用 site-security 真正的工作頁程式開的，資料是虛構的健身房網站，不是任何真的網站。往下捲還有「要你登入去看的」「整體情況」和五類東西、六個問題的總表。他等一下看到的是自己網站的版本。按鈕細節到第 04 段「工作頁上，每一件按一個按鈕」再講，這頁只讓他知道會看到什麼。</aside>
+</section>
+
+<!-- ══ install ══ -->
+<section class="slide deep" id="s-install" data-t="先把工具裝起來">
+<p class="eyebrow">02 · 用我的工具檢查</p>
+<h2>先把工具裝起來</h2>
+<div class="cols" style="grid-template-columns:5fr 6fr;gap:56px;margin-top:0">
+<div class="col" style="gap:0">
+<div class="instr"><span class="k">A</span><div><h3>按下面的按鈕，下載壓縮檔</h3><p>存到「下載項目」，不用解壓縮。</p><a class="dlbtn" href="assets/dl/site-security-2.6.0.zip" download>⤓ 下載 site-security-2.6.0.zip</a></div></div>
+<div class="instr"><span class="k">B</span><div><h3>在網站的資料夾打開 Claude Code</h3><p>按右邊的「複製」，貼進去，按 Enter。</p></div></div>
+<div class="instr"><span class="k">C</span><div><h3>它說裝好了，就關掉重開</h3><p>重開 Claude Code 才會載入這個 skill。</p></div></div>
+</div>
+<div class="col">
+<div class="copybox inst"><div class="head"><span>貼進 Claude Code</span><button class="copybtn">⧉ 複製</button></div>
+<div class="body">我收到一個 Claude Code 的 skill 壓縮檔，叫 site-security-2.6.0.zip，應該在 ~/Downloads 裡（不在的話先問我放在哪）。請幫我裝起來：<br><br>1. 解壓縮到 ~/.claude/skills/ 底下（沒有這個資料夾就先建），裝好要看得到 ~/.claude/skills/site-security/SKILL.md 這個檔。如果 ~/.claude/skills/site-security 已經存在，先停下來問我要不要換掉。<br>2. 確認電腦有 Python 3：跑 python3 --version。沒有的話告訴我怎麼裝，先不要往下做。<br>3. 跑 python3 ~/.claude/skills/site-security/scripts/validate.py ~/.claude/skills/site-security/templates/inventory.json。前面會先印一張全是 0、寫著「還沒查」的表，這是正常的；最後一行是「格式正確」就是裝好了。<br>4. 用一兩句話告訴我裝好了沒有，還有接下來要關掉 Claude Code 再重開一次，才會載入這個 skill。</div></div>
+</div>
+</div>
+<aside class="spk">課前不裝，這裡一起裝，約 5 分鐘。A：他在自己那份 deck 按下載按鈕（zip 在 assets/dl/，被 .gitignore 擋、不進 git，只在 MacBook；deck 放上網站時要一起上傳，不然按鈕會 404）。B：他自己按複製貼進 Claude Code；在網站的資料夾開，重開之後就不用再換資料夾。Mac 第一次跑 python3 可能跳出「要安裝命令列開發者工具嗎？」，按「安裝」，裝完再貼一次。最後一行看到「格式正確」才算裝好。</aside>
+</section>
+
+<!-- ══ run ══ -->
+<section class="slide deep" id="s-run" data-t="用我的工具檢查">
+<p class="eyebrow">02 · 用我的工具檢查</p>
+<h2>在網站的資料夾裡，說一句話</h2>
+<div class="cols" style="grid-template-columns:1fr 1fr;gap:56px;margin-top:0">
+<div class="col" style="gap:0">
+<div class="instr"><span class="k">A</span><div><h3>重開的 Claude Code，確認在網站的資料夾</h3><p>就是你平常改網站的那個資料夾。<br>剛裝好的 <span style="white-space:nowrap">site-security</span> 會自己接手。</p></div></div>
+<div class="instr"><span class="k">B</span><div><h3>貼右邊這句，按 Enter</h3><p>它會先問兩件事，這樣回答：<br>網站是誰的 → 我自己的<br>看不看得到程式 → 看得到，就是這個資料夾</p></div></div>
+<div class="instr"><span class="k">C</span><div><h3>問要不要裝 Claude Security，回答要</h3><p>它給你一行指令，貼上執行。<br>裝好關掉 Claude Code 重開，再貼一次右邊那句。</p></div></div>
+<div class="instr"><span class="k">D</span><div><h3>跳出英文的確認，按 Yes</h3><p>它會多花 5～25 分鐘把程式讀得更深，<br>找到的一起放進工作頁。</p></div></div>
+</div>
+<div class="col">
+<div class="copybox"><div class="head"><span>貼進 Claude Code</span><button class="copybtn">⧉ 複製</button></div>
+<div class="body">幫我檢查網站安全</div></div>
+<div class="note"><span class="k">這次只看不改</span>第一次檢查不會改任何檔案、設定，也不會部署。<br>瀏覽器會打開一頁「工作頁」，先放著，等一下再看。</div>
+</div>
+</div>
+<aside class="spk">他自己打。確認是在網站專案資料夾開的（不是家目錄）。C 回答要：它給的那行是 claude plugin install claude-security@claude-plugins-official -s local（只裝在這個專案）；找不到官方市集時它會先給 marketplace add 那行。裝好一定要關掉 Claude Code 重開才會載入，重開後再說一次「幫我檢查網站安全」，從頭開始，這次不會再問要不要裝。D 那個英文確認是 Claude Security 在問成本（會花一段時間和 20～60 萬 token），由他自己按 Yes。之後讓它跑，切回投影片。工作頁沒自己打開的話，Claude 會把網址貼給他。</aside>
+</section>
+
+<!-- ══ section 03 roadmap ══ -->
+<section class="slide" id="s-wait" data-t="它在查，我們先看懂這一頁">
+<p class="eyebrow">03 · 邊等邊講細節</p>
+<h2>它在查，我們先看懂這一頁</h2>
+<p class="lede" style="margin-bottom:28px">你的工作頁還沒出來，先拿健身房範例看。看懂了，你問的兩題答案都在上面。</p>
+<div class="row waitl">
+<div class="card in" style="--i:0"><p class="cnum">01</p><h3>怎麼讀一格</h3><p class="txt">每一格只有四種答案</p></div>
+<div class="card hi in" style="--i:1"><p class="cnum">02</p><h3>你問的第一題</h3><p class="txt">資安要做到什麼程度？</p></div>
+<div class="card hi in" style="--i:2"><p class="cnum">03</p><h3>你問的第二題</h3><p class="txt">有什麼說詞，可以讓會員放心？</p></div>
+</div>
+<aside class="spk">工具開跑後切回投影片。他的工作頁要等它查完才有內容，這段用健身房範例（虛構資料）教他怎麼讀，回到第 04 段再看他自己的。他問某件事算哪一格，口頭用登入紀錄舉例：要先打開才有，但打開是為了出事時知道，所以放第 4 格發現。</aside>
+</section>
+
+<!-- ══ four answers ══ -->
+<section class="slide" id="s-answers" data-t="每一格只有四種答案">
+<p class="eyebrow">03 · 怎麼讀一格</p>
+<h2>每一格，只有四種答案</h2>
+<div class="wsd ws2">
+<figure class="wsd-shot"><div class="wsd-bar"><i></i><i></i><i></i><span>範例：法律要求和你答應過的事</span></div><img src="assets/img/ws-rules.png" alt="範例工作頁的法律和承諾段，每一列右邊標著答案"></figure>
+<ol class="wsd-notes"><li class="step" data-step="1"><b>沒問題</b><span>有證據：看得到設定、程式或測試結果</span></li><li class="step" data-step="2"><b>要處理</b><span>寫了出事會怎樣、下一步誰做<br>紅色是後果嚴重的</span></li><li class="step" data-step="3"><b>要你登入看、要你回答</b><span>Claude 看不到的<br>不算通過，也不代表有問題</span></li><li class="step" data-step="4"><b>不適用</b><span>沒有這樣東西<br>例如沒收錢，就不用管交易紀錄</span></li></ol>
+</div>
+<p class="punch step" data-step="5">看不到的，不能當成沒問題。</p>
+<aside class="spk">截圖是範例的「法律要求和你答應過的事」，剛好四種都有。Claude 碰不到 Cloudflare、Google、LINE 的後台，那些格子就是「要你登入看」。只有後果高的「要處理」是紅色，其他是黃色。</aside>
+</section>
+
+<!-- ══ answer 1 ══ -->
+<section class="slide" id="s-ans1" data-t="第一題：資安要做到什麼程度">
+<p class="eyebrow">03 · 你問的第一題</p>
+<h2>資安要做到什麼程度？</h2>
+<div class="wsd ws2">
+<figure class="wsd-shot"><div class="wsd-bar"><i></i><i></i><i></i><span>範例：建議先做的事</span></div><img src="assets/img/ws-first.png" alt="範例工作頁的建議先做的三件事"></figure>
+<ol class="wsd-notes"><li class="step" data-step="1"><b>先看出事會怎樣</b><span>後台被登入：今天就做<br>會員看到別人資料：這個月內<br>備份沒試過：挑一個晚上</span></li><li class="step" data-step="2"><b>後果輕的，可以不修</b><span>按「不修」寫一句理由，下次檢查它會記得</span></li><li class="step" data-step="3"><b>它已經幫你排好</b><span>最上面三件，就是後果最嚴重的</span></li></ol>
+</div>
+<p class="punch step" data-step="4">不用每格滿分。後果嚴重的那幾件，做到嚴。</p>
+<aside class="spk">這就是第一問的答案：程度看後果，不看分數。第 8 頁講的三件常出事的（權限、帳密被偷、金鑰外洩）通常都是後果嚴重的那幾件。下一頁把五類分成兩組：三類照做就好，入口和資料要搞懂。</aside>
+</section>
+
+<!-- ══ five kinds: three to just do, two to understand ══ -->
+<section class="slide" id="s-split" data-t="三類照做，兩類要搞懂">
+<p class="eyebrow">第 3 格防護 · 五類各要做到哪</p>
+<h2>五類裡，三類照做就好，兩類要搞懂</h2>
+<div class="kinds5 prot split">
+<div class="gh step" data-step="1" style="grid-column:1/4"><b>照做就好</b>設定一次、養成習慣，工作頁會列出來</div>
+<div class="gh hi step" data-step="2" style="grid-column:4/6"><b>要搞懂</b>寫在 AI 幫你寫的程式裡，沒有開關可以按</div>
+<div class="k5 step" data-step="1"><p class="k5n">05</p><h3>程式和主機</h3><div class="k5ex web"><p class="it">套件定期自動更新<span>舊版常有公開的漏洞</span></p><p class="it">開 Cloudflare<span>一律走 https<br>先擋可疑流量<br>等一下細講</span></p></div></div>
+<div class="k5 step" data-step="1"><p class="k5n">04</p><h3>帳號</h3><div class="k5ex web"><p class="it">開兩步驟驗證<span>密碼被偷也登不進去</span></p><p class="it">不用的帳號關掉<span>少一個能被盜的後台</span></p></div></div>
+<div class="k5 step" data-step="1"><p class="k5n">03</p><h3>金鑰</h3><div class="k5ex web"><p class="it">只放在伺服器<span>瀏覽器裡一律不放</span></p><p class="it">不寫進程式碼<span>程式碼一分享就跟著外流</span></p></div></div>
+<div class="k5 hi step" data-step="2"><p class="k5n">01</p><h3>入口</h3><div class="k5ex web"><p class="it">伺服器先確認是誰<span>不是只把按鈕藏起來</span></p></div></div>
+<div class="k5 hi step" data-step="2"><p class="k5n">02</p><h3>資料</h3><div class="k5ex web"><p class="it">會員只拿得到自己的<span>別人的資料拿不到</span></p><p class="it">密碼不存原文<span>不需要的也不收</span></p></div></div>
+</div>
+<p class="punch step" data-step="3">接下來只講入口和資料。</p>
+<aside class="spk">接第 17 頁「後果嚴重的做到嚴」：五類各要做到哪。先按左邊三類：程式和主機、帳號、金鑰，都是設定一次或養成習慣，工作頁會列成一件一件，照做就好。Cloudflare 最後會有一頁細講。再按右邊兩類：入口和資料寫在 AI 幫他寫的程式裡，沒有開關可以按；AI 最常在這裡漏，Claude Code 查到時他要看得懂它在說什麼。所以接下來幾頁只講這兩類，先入口、再資料。</aside>
+</section>
+
+<!-- ══ token vs cookie ══ -->
+<section class="slide deep" id="s-token" data-t="畫面藏了，入口還在">
+<p class="eyebrow">第 3 格防護 · 01 入口：伺服器先確認是誰</p>
+<h2>後台只把按鈕藏起來，還不夠</h2>
+<p class="lede" style="margin-bottom:20px">先講入口。AI 會把後台按鈕藏起來，但按鈕背後的網址也是一個入口，伺服器常常沒在那裡查「你是誰」。</p>
+<div class="gt"><svg viewBox="0 0 1760 440" role="img" aria-label="一般會員從畫面進來，管理按鈕藏起來；另一個人不看畫面，直接打同一個網址到伺服器；伺服器門口要先問你是誰，才讓他進後台">
+<defs><marker id="gt-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="hd"/></marker><marker id="gt-h2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="hd2"/></marker></defs>
+<text class="lb" x="590" y="30" text-anchor="middle">畫面這一層</text>
+<text class="lb" x="1330" y="30" text-anchor="middle">伺服器這一層</text>
+<g class="step" data-step="1">
+<rect class="bx" x="0" y="96" width="240" height="100"/><text class="t" x="120" y="158" text-anchor="middle">一般會員</text>
+<line class="ar" x1="240" y1="146" x2="382" y2="146" marker-end="url(#gt-h)"/>
+<rect class="bx" x="390" y="56" width="400" height="220"/><rect class="bar" x="390" y="56" width="400" height="40"/><circle class="dot" cx="414" cy="76" r="7"/><circle class="dot" cx="438" cy="76" r="7"/><circle class="dot" cx="462" cy="76" r="7"/>
+<rect class="hid" x="470" y="124" width="240" height="70"/><text class="t dim" x="590" y="172" text-anchor="middle">管理會員</text><line class="strike" x1="482" y1="161" x2="698" y2="161"/>
+<text class="s" x="590" y="246" text-anchor="middle">管理按鈕藏起來了</text>
+<line class="ar" x1="790" y1="166" x2="1172" y2="166" marker-end="url(#gt-h)"/>
+<text class="s" x="981" y="112" text-anchor="middle">這個網址也是一個入口</text><text class="m" x="981" y="150" text-anchor="middle">/api/members</text>
+<rect class="bx" x="1180" y="56" width="300" height="370"/><text class="t" x="1330" y="104" text-anchor="middle">伺服器</text>
+<line class="ar" x1="1480" y1="250" x2="1552" y2="250" marker-end="url(#gt-h)"/>
+<rect class="bx" x="1560" y="196" width="200" height="108"/><text class="t" x="1660" y="262" text-anchor="middle">後台</text>
+</g>
+<g class="step" data-step="2">
+<rect class="bx red" x="0" y="320" width="240" height="100"/><text class="t" x="120" y="382" text-anchor="middle" style="font-size:31px">直接打網址的人</text>
+<line class="ar2" x1="240" y1="370" x2="1172" y2="370" marker-end="url(#gt-h2)"/>
+<text class="s red" x="706" y="350" text-anchor="middle">不看畫面，直接打同一個網址</text>
+<text class="s red" x="1660" y="352" text-anchor="middle">沒有這道門，</text><text class="s red" x="1660" y="390" text-anchor="middle">誰都進得去</text>
+</g>
+<g class="step" data-step="3">
+<rect class="gate" x="1200" y="130" width="260" height="276"/>
+<text class="k" x="1330" y="182" text-anchor="middle">門口先問</text>
+<text class="g" x="1330" y="262" text-anchor="middle">你是誰？</text>
+<text class="s red" x="1330" y="316" text-anchor="middle">沒登入、</text><text class="s red" x="1330" y="352" text-anchor="middle">不是管理員，</text><text class="s red" x="1330" y="388" text-anchor="middle">就擋下</text>
+</g>
+</svg></div>
+<p class="punch step" data-step="4">畫面藏了，入口還在。</p>
+<aside class="spk">分四步講（第 4 步是結論句）：1 一般會員從畫面進來，管理按鈕藏起來了，看起來有擋。2 按鈕背後其實是一個網址，這個網址本身就是一個入口（第 6 頁入口那一欄的「API」）。有人不看畫面直接打同一個網址，伺服器沒查就讓他進後台。3 真正的擋在伺服器門口：每次有人來都先問你是誰，沒登入、不是管理員就擋下。「進來後能拿哪一份」是授權，後面講。門口怎麼認人，下一頁講。另外 12/10 從外面看到：網站的安全標頭一個都沒有（平台那一塊），工具會列在工作頁的防護裡。他問「真的有人這樣出事嗎」再講：2025 年用 Lovable（AI 做網站和 App 的服務）做出來的 170 多個應用程式，資料庫權限沒設好，會員資料任何人都讀得到（CVE-2025-48757）。</aside>
+</section>
+
+<!-- ══ how the door recognises you ══ -->
+<section class="slide" id="s-pass" data-t="門口怎麼認出你">
+<p class="eyebrow">第 3 格防護 · 01 入口：伺服器先確認是誰</p>
+<h2>門口看的，是自己寫的紙條，還是櫃台發的卡？</h2>
+<div class="pass2">
+<div class="pc bad step" data-step="1">
+<p class="cnum">✗ 誰都能寫一張</p>
+<h3>自己寫的紙條：cookie</h3>
+<div class="pv"><div class="memo"><span class="ml">你的瀏覽器裡</span><code>pb_admin_ui=1</code><span class="mh">意思是「我是管理員」</span></div></div>
+<p class="txt">cookie 是網站請瀏覽器記的小紙條，<br>存在你自己的電腦上，打開瀏覽器就能改。<br>你的網站用這張決定顯示哪些按鈕。<br>伺服器有沒有另外驗通行證，從外面看不出來，<br>等一下 Claude Code 會在程式裡查。</p>
+<p class="gym"><b>健身房</b>有人自己寫一張「我是店長」，警衛就放他進去</p>
+</div>
+<div class="pc good step" data-step="2">
+<p class="cnum">✓ 偽造不了</p>
+<h3>櫃台發的卡：JWT</h3>
+<div class="pv"><div class="pcard"><span class="pt">通行證</span><span class="pf"><i>是誰</i>品客</span><span class="pf"><i>身分</i>管理員</span><span class="pf"><i>到期</i>今天 18:00</span><span class="seal">伺服器<br>簽名</span></div></div>
+<p class="txt">JWT 是登入成功後，伺服器發的通行證，<br>上面有伺服器的簽名。<br>有人把「會員」改成「管理員」，簽名就對不上。</p>
+<p class="gym"><b>健身房</b>櫃台發的會員卡，蓋了店章、印了到期日</p>
+</div>
+</div>
+<div class="note step" data-step="3" style="margin-top:28px"><span class="k">伺服器要做到的三件事</span>每次有人來要資料，都驗一次簽名　·　蓋章用的密鑰只放在伺服器　·　通行證有設到期時間</div>
+<aside class="spk">先按左邊再按右邊。pb_admin_ui 是 12/10 從外面看到的 cookie 名字，他的網站用它決定顯示哪些按鈕。12/10 沒登入打開 /admin/ 時 API 回了 401，後台那一支有在擋，其他 API 還要查，不要講成他的網站已經有這個漏洞。問題不在 cookie 本身，在伺服器有沒有另外驗通行證：只看這張紙條就等於誰說自己是管理員都信。這件 Claude Code 會在他的程式裡查。右邊的「品客、管理員、今天 18:00」是示意，不是他網站真的通行證內容。附錄有 JWT、公鑰私鑰、API 金鑰三個名詞的白話說明，他問到再翻。</aside>
+</section>
+
+<!-- ══ why the wristband is short-lived ══ -->
+<section class="slide deep" id="s-renew" data-t="手環為什麼要短效">
+<p class="eyebrow">第 3 格防護 · 01 入口：伺服器先確認是誰</p>
+<h2>手環只給當天有效，會員卡才放皮夾</h2>
+<p class="lede bridge">櫃台發的這張卡，為什麼不給久一點？</p>
+<div class="rn2">
+<div class="pc step" data-step="1"><p class="cnum">通行證（access token）</p><h3>當天的手環</h3>
+<p class="ln"><b>效期</b>一小時左右</p><p class="ln"><b>用在哪</b>每次要資料都附上</p><p class="ln"><b>被偷了</b>最多用到過期，停不掉</p></div>
+<div class="pc hi step" data-step="2"><p class="cnum">續卡用的卡（refresh token）</p><h3>皮夾裡的會員卡</h3>
+<p class="ln"><b>效期</b>幾天到幾週</p><p class="ln"><b>用在哪</b>只在換新手環時拿出來</p><p class="ln"><b>被偷了</b>櫃台劃掉，下次就換不到</p></div>
+</div>
+<div class="tl step" data-step="3">
+<div class="tc"><p class="tt">10:00</p><p>登入，拿到手環和會員卡</p></div><div class="ta"></div>
+<div class="tc"><p class="tt">10:00–11:00</p><p>每點一頁，都附上手環</p></div><div class="ta"></div>
+<div class="tc"><p class="tt">11:00</p><p>手環到期，櫃台查過會員卡<br>還有效，才換新的</p></div><div class="ta"></div>
+<div class="tc"><p class="tt">兩週後</p><p>會員卡到期，才重新登入</p></div>
+</div>
+<div class="note step" data-step="4" style="margin-top:22px"><span class="k">另一種做法</span>有的網站發的是長期訪客證（session）：證上只有號碼，每次查櫃台的登記簿。想作廢很簡單，登記簿上劃掉就好。</div>
+<aside class="spk">重點在換手環那一刻：門口驗手環只看簽名、不翻登記簿（每點一頁都要驗，翻登記簿太慢），所以手環發出去就收不回來，會員被停權、帳號被盜，那條手環照樣能用到過期。換手環時櫃台才翻登記簿：會員卡還有效嗎、被停卡了嗎、還是不是管理員，不對就不換。所以手環被偷最多被用一小時，要停掉一個人最慢一小時後生效；手環如果直接給兩週，就是兩週都停不掉。他網站實際給多久、用哪種簽法，請 Claude Code 查。接上一頁的通行證。為什麼不發一張用很久的通行證：通行證每次都要送出去，被偷的機會最大，所以要短；太短又會一直被踢出去重新登入，所以再加一張續卡用的卡，換新在背後自動完成，會員沒感覺。發現帳號被盜：把那張續卡用的卡作廢，小偷手上的通行證最多再撐到過期。效期是示意，常見的通行證是 15 分鐘到 1 小時，續卡用的卡幾天到幾週；他網站實際設多久，等 Claude Code 在程式裡查，最怕的是完全沒設到期。後台管理員的卡要比一般會員短。長期訪客證（session）是另一種做法：資訊在伺服器的登記簿，不在卡上，所以作廢最快；兩種都安全，前提一樣是伺服器每次都查。他用 PocketBase 的話，我們印象中是發通行證，還沒確認。他如果問 Claude 訂閱：Claude Code 登入也是通行證加續卡用的卡。</aside>
+</section>
+
+<!-- ══ who knocks ══ -->
+<section class="slide" id="s-knock" data-t="會來敲門的有三種">
+<p class="eyebrow">第 3 格防護 · 01 入口：伺服器先確認是誰</p>
+<h2>會來敲門的，有三種</h2>
+<p class="lede bridge">前面講的是會員自己登入。還有兩種人也會來敲門。</p>
+<div class="kn3">
+<div class="fc step" data-step="1"><p class="ft">會員自己登入</p><div class="fx"><p class="k5l">你的網站</p><p>Email＋密碼註冊</p></div><div class="fx"><p class="k5l">健身房</p><p>櫃台核對會員，發手環</p></div><div class="fx"><p class="k5l">門口看什麼</p><p>網站自己的簽名</p></div><p class="tech">通行證（JWT）＋續卡用的卡</p></div>
+<div class="fc step" data-step="2"><p class="ft">會員請別人擔保</p><div class="fx"><p class="k5l">你的網站</p><p>用 Google、LINE 登入</p></div><div class="fx"><p class="k5l">健身房</p><p>拿身分證給櫃台看，再發手環</p></div><div class="fx"><p class="k5l">門口看什麼</p><p>Google、LINE 的簽名，<br>驗過再發自己的通行證</p></div><p class="tech">OAuth</p></div>
+<div class="fc hi step" data-step="3"><p class="ft">金流公司的程式</p><div class="fx"><p class="k5l">你的網站</p><p>綠界或藍新扣款後，<br>打你網站的通知網址</p></div><div class="fx"><p class="k5l">健身房</p><p>刷卡機廠商來電：<br>「這位付過錢了」</p></div><div class="fx"><p class="k5l">門口看什麼</p><p>金流附上的檢查碼，<br>用講好的金鑰算一次，對得上才算</p></div><p class="tech">webhook＋檢查碼</p></div>
+</div>
+<p class="punch step" data-step="4">誰來都一樣：看簽名，不看他自己說的。</p>
+<aside class="spk">一張一張按。前兩張他網站現在就有：12/10 從外面看到登入頁有 Google、LINE，加上自己的 Email＋密碼註冊。第二張：Google、LINE 確認「這是品客」，把結果交給網站；網站要自己驗過一次（不能只看瀏覽器傳回來的話），再發自己的通行證，之後就跟第一張一樣。這裡用到公鑰和私鑰：Google 用只有自己有的私鑰簽「這是品客」，你的網站用 Google 公開的公鑰驗；驗得了、但假造不出來。第一張是網站自己簽、自己驗，一把只放在伺服器的密鑰就夠，不一定用到公鑰私鑰。第三張接第 2 堂（9/29）：Stripe 不開放台灣公司申請，所以建議走綠界或藍新的信用卡定期定額；兩家都是每期扣完款，由金流的程式打網站的一個網址通知結果（綠界叫 PeriodReturnURL，藍新叫 NotifyURL）。第 2 堂停在「通知網址就是你部署的那個 Worker」，這裡接下去：那個網址也是入口。不驗的話，任何人都能假裝成金流送「付款成功」，免費拿到付費會員。驗法是金流附上檢查碼（綠界 CheckMacValue、藍新 TradeSha），網站用雙方講好的金鑰（綠界的 HashKey、HashIV）自己再算一次，對得上才算數。這把金鑰不會自己過期，就是「金鑰」那一類：只放伺服器、不寫進程式碼，外流就換。他網站現在還沒開放付款（首頁寫「將在正式開放時公布」），最後用哪一家還沒定，到時請 Claude Code 照那一家的文件查。網站往外叫別人的服務（例如 AI 服務）用的金鑰不是他的入口，屬於「金鑰」那一類。</aside>
+</section>
+
+<!-- ══ authorization: whose locker ══ -->
+<section class="slide deep" id="s-authz" data-t="進得了門，不代表每個櫃子都能開">
+<p class="eyebrow">第 3 格防護 · 02 資料：會員只看得到自己的</p>
+<h2>進得了門，不代表每個櫃子都能開</h2>
+<p class="lede" style="margin-bottom:20px">入口講完，換資料。伺服器認出你是品客之後，還要再查一次：你要的這一份，是不是你的。</p>
+<div class="gt"><svg viewBox="0 0 1760 450" role="img" aria-label="品客打開自己的訂單 123 號，門口確認是品客；改成 124 號，門口一樣放行；加上授權這一關，伺服器查出 124 號不是品客的，拒絕">
+<defs><marker id="az-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="hd"/></marker><marker id="az-h2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="hd2"/></marker></defs>
+<text class="lb" x="785" y="30" text-anchor="middle">01 入口：你是誰？</text>
+<text class="lb" x="1145" y="30" text-anchor="middle">02 資料：這份是你的嗎？</text>
+<g class="step" data-step="1">
+<rect class="bx" x="0" y="80" width="230" height="110"/><text class="t" x="115" y="135" text-anchor="middle">品客</text><text class="s" x="115" y="172" text-anchor="middle">已登入</text>
+<text class="m" x="430" y="118" text-anchor="middle">/api/orders/123</text>
+<line class="ar" x1="230" y1="135" x2="642" y2="135" marker-end="url(#az-h)"/>
+<rect class="bx" x="650" y="90" width="270" height="90"/><text class="t" x="785" y="148" text-anchor="middle">✓ 是品客</text>
+<line class="ar" x1="920" y1="135" x2="1472" y2="135" marker-end="url(#az-h)"/>
+<rect class="bx" x="1480" y="80" width="280" height="110"/><text class="t" x="1620" y="146" text-anchor="middle">品客的訂單</text>
+</g>
+<g class="step" data-step="2">
+<rect class="bx" x="0" y="300" width="230" height="110"/><text class="t" x="115" y="355" text-anchor="middle">品客</text><text class="s red" x="115" y="392" text-anchor="middle">改了網址</text>
+<text class="m" x="430" y="338" text-anchor="middle">/api/orders/<tspan class="big">124</tspan></text>
+<line class="ar" x1="230" y1="355" x2="642" y2="355" marker-end="url(#az-h)"/>
+<rect class="bx" x="650" y="310" width="270" height="90"/><text class="t" x="785" y="368" text-anchor="middle">✓ 是品客</text>
+<line class="ar2" x1="920" y1="355" x2="1472" y2="355" marker-end="url(#az-h2)"/>
+<rect class="bx red" x="1480" y="300" width="280" height="110"/><text class="t" x="1620" y="366" text-anchor="middle">別人的訂單</text>
+<text class="s red" x="1620" y="444" text-anchor="middle">沒有這一關，照樣給</text>
+</g>
+<g class="step" data-step="3">
+<rect class="gate" x="1000" y="80" width="290" height="110"/><text class="k" x="1145" y="122" text-anchor="middle">123 號是品客的嗎？</text><text class="g" x="1145" y="172" text-anchor="middle">✓ 是，給</text>
+<rect class="gate" x="1000" y="300" width="290" height="110"/><text class="k" x="1145" y="342" text-anchor="middle">124 號是品客的嗎？</text><text class="g" x="1145" y="392" text-anchor="middle">✗ 不是，拒絕</text>
+<rect class="cut" x="1292" y="330" width="186" height="50"/><text class="x" x="1385" y="372" text-anchor="middle">✗</text>
+<line class="strike" x1="1500" y1="355" x2="1740" y2="355"/>
+</g>
+</svg></div>
+<p class="punch step" data-step="4">每一份資料，都要再問一次是誰的。</p>
+<aside class="spk">分四步講（第 4 步是結論句）：1 品客登入後打開自己的訂單 123 號，門口驗通行證，確認是品客，給他。2 他把網址的 123 改成 124，那是別人的。門口一樣只問你是誰，答案還是品客，就把別人的訂單給他了。3 加上授權這一關：伺服器再查一次 124 號是誰的，不是品客的就拒絕。4 結論。健身房的說法：刷卡進得了門，不代表能打開別人的置物櫃。這種漏洞很常見，AI 寫的程式特別容易漏，因為畫面上本來只列出自己的訂單，看起來一切正常。123、124 是示意，他網站實際有哪些「一人一份」的資料（訂單、投稿、工具的紀錄），等 Claude Code 在程式裡查，它也會查每支 API 有沒有這一關。講師自己知道就好的名詞：IDOR。</aside>
+</section>
+
+<!-- ══ how passwords are stored ══ -->
+<section class="slide deep" id="s-hash" data-t="密碼只存算出來的結果">
+<p class="eyebrow">第 3 格防護 · 02 資料：密碼怎麼存</p>
+<h2>網站不記密碼，只記算出來的結果</h2>
+<p class="lede" style="margin-bottom:22px">前面都是擋人進來。萬一整份資料庫被偷走，密碼還守得住嗎？<br>簡化的例子：每一位數字加起來，只記總和。真正的公式複雜得多，道理一樣。</p>
+<div class="hs4">
+<div class="hc step" data-step="1"><p class="ft">註冊</p><h3>只存總和</h3><div class="calc"><p>密碼 <b>1234</b></p><p>1＋2＋3＋4＝10</p><p class="db">資料庫：10</p></div><p class="txt">1234 這串字，網站不存</p></div>
+<div class="hc step" data-step="2"><p class="ft">登入</p><h3>再算一次比對</h3><div class="calc"><p>輸入 1234 → 10 <span class="ok">✓</span></p><p>輸入 5678 → 26 <span class="no">✗</span></p></div><p class="txt">跟存的一樣，才放行</p></div>
+<div class="hc step" data-step="3"><p class="ft">資料庫被偷</p><h3>推不回來</h3><div class="calc"><p class="db">小偷拿到：10</p><p>1234？4321？</p><p>2233？5500？</p></div><p class="txt">加起來是 10 的太多，<br>猜不出是哪一個</p></div>
+<div class="hc hi step" data-step="4"><p class="ft">忘記密碼</p><h3>只能寄重設連結</h3><div class="calc"><p class="db">網站只有：10</p><p>原本是什麼？</p><p>網站也不知道</p></div><p class="txt">寄連結，讓你設新密碼</p></div>
+</div>
+<p class="punch step" data-step="5">會把原本密碼寄給你的網站，就是存了密碼本身。</p>
+<aside class="spk">一格一格按。「加起來只記總和」是為了好懂的簡化版，真正的公式（雜湊）有三點不同：兩個不同的密碼幾乎不可能算出一樣的結果，所以不會有人用 4321 剛好登入；公式故意算得慢，小偷一個一個猜要花很久；每個會員的密碼會先混進一串隨機的字再算，兩個人都設 1234，存下來也不一樣。小偷拿「10」直接去登入也沒用，網站會把輸入的東西再算一次。第四格是他會碰到的：會員忘記密碼，網站只能寄重設連結（只能用一次、很快過期），不能寄原本的密碼；會寄原本密碼的網站，代表存的是密碼本身。他的網站有 Email＋密碼註冊，密碼有沒有存成這種結果、忘記密碼怎麼處理，請 Claude Code 在程式裡查。他如果改成只留 Google、LINE 登入，就不用存密碼了。</aside>
+</section>
+
+<!-- ══ three layers around the data ══ -->
+<section class="slide" id="s-layers" data-t="門被突破了，資料還守得住嗎">
+<p class="eyebrow">第 3 格防護 · 01 入口 ＋ 02 資料</p>
+<h2>門被突破了，資料還守得住嗎？</h2>
+<div class="flow3 layers">
+<div class="fc step" data-step="1"><p class="ft">第一層</p><h3>門口認人</h3><div class="fx"><p class="k5l">管什麼</p><p>誰進得來</p></div><div class="fx"><p class="k5l">怎麼做</p><p>每次有人來，<br>都看通行證上的簽名</p></div><div class="fx"><p class="k5l">健身房</p><p>沒手環，進不了門</p></div><p class="tech">技術上叫：通行證（JWT）、OAuth</p><p class="fp">最外層：<br>認不出是誰，就擋在門外</p></div>
+<div class="fa step" data-step="2"></div>
+<div class="fc step" data-step="2"><p class="ft">第二層</p><h3>只拿得到自己的</h3><div class="fx"><p class="k5l">管什麼</p><p>進來後能拿什麼</p></div><div class="fx"><p class="k5l">怎麼做</p><p>每次要資料，<br>都再查一次「是不是你的」</p></div><div class="fx"><p class="k5l">健身房</p><p>手環只開得了自己的置物櫃</p></div><p class="tech">技術上叫：授權（權限規則）</p><p class="fp">要跟門口配合：<br>先知道是誰，才判斷得了是不是你的</p></div>
+<div class="fa step" data-step="3"></div>
+<div class="fc hi step" data-step="3"><p class="ft">第三層</p><h3>資料怎麼存</h3><div class="fx"><p class="k5l">管什麼</p><p>真的被拿走時，損失多少</p></div><div class="fx"><p class="k5l">怎麼做</p><p class="two"><b>密碼</b>只存算出來的結果，<br>推不回原本的密碼</p><p class="two"><b>其他資料</b>網站要讀，不能這樣存，就少收</p></div><p class="tech">技術上叫：雜湊、少收資料</p><p class="fp">門口失守也守得住：<br>偷走也推不回密碼，沒收的流不出去</p></div>
+</div>
+<p class="punch step" data-step="4">一層擋一種情況，所以三層要一起做。</p>
+<aside class="spk">把入口和授權幾頁收起來。一層一層按：1 門口認人，就是前面的通行證、Google／LINE 登入。2 只拿得到自己的，就是 123、124 號那頁，這層要跟門口配合，先知道是誰才判斷得了。3 資料怎麼存，這層要的正好相反：假設門口已經被突破、整份資料庫被偷走。密碼：上一頁講過，網站只存算出來的結果，連網站主人都看不到會員的密碼。其他資料（Email、名字、大頭照、訂單）網站自己要讀，不能這樣存，也不用另外加密：解開的鑰匙一定在伺服器上，進得了伺服器的人通常也拿得到鑰匙。所以重點是少收。身分證字號、病歷這類才考慮另外加密，最好是不收；卡號交給金流。資料庫平台把整個硬碟加密，防的是硬碟被偷走，是平台的事，他不用做。他的網站有 Email＋密碼註冊，密碼有沒有這樣存，是要 Claude Code 查的一件事。「技術上叫」那行是給他之後跟 Claude Code 溝通用的，不用背。</aside>
+</section>
+<!-- ══ cloudflare: the guard outside ══ -->
+<section class="slide" id="s-cf" data-t="門外還有一層：Cloudflare">
+<p class="eyebrow">第 3 格防護 · 門外那一層</p>
+<h2>門外還有一層：Cloudflare</h2>
+<p class="lede" style="margin-bottom:22px">前面三層都在你自己的程式裡。Cloudflare 像大樓一樓的保全，站在更外面。</p>
+<div class="cf2">
+<div class="cfc step" data-step="1"><p class="ft">它擋得住的</p>
+<div class="cr"><p>一律走加密連線</p><span>Always Use HTTPS</span></div>
+<div class="cr"><p>一大群人擠進來，先在外面擋掉</p><span>DDoS 防護 · 免費版就有，不限量</span></div>
+<div class="cr"><p>認得常見的闖入手法</p><span>WAF 免費規則 · 免費版預設就開</span></div>
+<div class="cr"><p>機器人大量亂試，先請走</p><span>Bot Fight Mode</span></div>
+<div class="cr"><p>同一個人一直試，就擋下</p><span>限制次數的規則 · 免費版 1 條</span></div>
+<div class="cr"><p>後台只讓名單上的人走到</p><span>Cloudflare Access：先驗 Email，名單上有才放行 · 50 人內免費</span></div>
+</div>
+<div class="cfc hi step" data-step="2"><p class="ft">它擋不住的</p>
+<div class="cr"><p>會員登入後，去看別人的訂單</p><span>保全不知道哪個櫃子是誰的：第二層</span></div>
+<div class="cr"><p>資料庫被偷走後，密碼推不推得回來</p><span>看你的程式怎麼存密碼：第三層</span></div>
+</div>
+</div>
+<p class="punch step" data-step="3">保全擋外面的人；櫃子是誰的，只有你的程式知道。</p>
+<aside class="spk">先按左邊：都是 Cloudflare 免費版就有的（2026-12 查官方文件）。DDoS 防護不用設定、不限量；WAF 免費規則在免費版預設就開，擋的是很常見的攻擊手法；Bot Fight Mode 是一個開關；限制次數的規則免費版只有 1 條，可以拿來擋同一個 IP 一直試登入；Cloudflare Access 免費 50 人內。例子：在 Cloudflare 設「後台網址只有品客的 Email 能進」，任何人打開後台網址，先看到的是 Cloudflare 的登入頁，輸入 Email、收一組驗證碼，在名單上才放到他的後台；不在名單上的，請求停在 Cloudflare，碰不到他的伺服器。健身房的說法：員工通道門口多站一個拿員工名單的保全，後面那扇門的鎖照樣在。這回頭接入口那頁「網址藏不住，有人會直接打」。兩個限制：只適合後台這種少數人用的頁面，會員每天用的頁面不能這樣做；它是多加的一道，伺服器自己「先確認是誰」還是要做。他的後台實際路徑請 Claude Code 查（12/10 從外面看到 /admin/ 沒登入回 401）。再按右邊：保全只看得到誰從外面進來，看不懂你的會員和訂單，所以第二層、第三層只能靠程式。兩件要確認的：一，這些都要網域真的經過 Cloudflare（後台的雲朵是橘色）才有用；他的網域有沒有開，現在不知道，請他登入看或讓 Claude Code 查。二，官方文件寫 Bot Fight Mode 開了之後，不能用自訂規則替特定網址放行；金流的通知是程式送來的，不是瀏覽器，可能被它擋掉（第 2 堂備課的推論，還沒實測）。開放付款前要實測一次通知進不進得來。</aside>
+</section>
+
+<!-- ══ bridge: from protection to incident ══ -->
+<section class="slide mapslide" id="s-to456" data-t="門守好了，萬一還是出事">
+<p class="eyebrow">03 · 你問的第一題 · 從第 3 格到第 4～6 格</p>
+<h2>門守好了，萬一還是出事呢？</h2>
+<div class="map" data-on="4,5,6"></div>
+<p class="punch">前面在擋人進來；接下來是被闖進來時，你多快發現、怎麼止血、能不能還原。</p>
+<aside class="spk">收一下第 3 格：五類裡三類照做，入口和資料要搞懂，門外還有 Cloudflare。但沒有一道門擋得住所有人，所以接著問出事的三格：發現、應變、復原。這三格不是每樣東西各問一次，而是整個網站一起問，下一頁就是。</aside>
+</section>
+
+<!-- ══ when something happens ══ -->
+<section class="slide" id="s-456" data-t="出事那天要用的，現在先準備好">
+<p class="eyebrow">03 · 你問的第一題 · 第 4～6 格</p>
+<h2>出事那天要用的，現在先準備好</h2>
+<div class="wsd ws2">
+<figure class="wsd-shot"><div class="wsd-bar"><i></i><i></i><i></i><span>範例：出事的時候</span></div><img src="assets/img/ws-site.png" alt="範例工作頁的出事的時候段，發現、應變、復原三欄"></figure>
+<ol class="wsd-notes"><li class="step" data-step="1"><b>不是每樣東西各問一次</b><span>發現、應變、復原，整個網站一起問 8 題</span></li><li class="step" data-step="2"><b>Cloudflare 免費方案就有的</b><span>安全事件紀錄、暫時關掉出事的功能、換金鑰</span></li><li class="step" data-step="3"><b>你要確認的</b><span>有沒有異常通知、步驟寫好沒、備份試過還原沒</span></li></ol>
+</div>
+<p class="punch step" data-step="4">備份沒試過還原，等於沒有備份。</p>
+<aside class="spk">對回第 9 頁偷卡的故事：三格的前提（通知事先設好、步驟事先寫好、備份試過還原）就是這 8 題在問的。個資法：外洩時查明後要通知當事人（修正前第 12 條）；2025/11/11 修正的第 12 條多了通報主管機關，施行日期還沒定。他的資料存在哪要看工作頁的盤點（第 8 頁備註記的是 PocketBase，課前確認）；如果其實在 Cloudflare D1，Time Travel 免費方案可還原 7 天內、付費 30 天。</aside>
+</section>
+
+<!-- ══ answer 2 ══ -->
+<section class="slide" id="s-ans2" data-t="第二題：說詞">
+<p class="eyebrow">03 · 你問的第二題</p>
+<h2>有什麼說詞，可以讓會員放心？</h2>
+<div class="wsd ws2">
+<figure class="wsd-shot"><div class="wsd-bar"><i></i><i></i><i></i><span>範例：整體情況 · 做得好的</span></div><img src="assets/img/ws-good.png" alt="範例工作頁的做得好的清單"></figure>
+<ol class="wsd-notes"><li class="step" data-step="1"><b>「刷卡交給金流，網站不碰卡號」</b><span>→ 你的卡號不會經過我們的網站，<br>由金流公司處理</span></li><li class="step" data-step="2"><b>「會員密碼用專門的方式存」</b><span>→ 你的密碼，連我們也看不到</span></li><li class="step" data-step="3"><b>「會員只看得到自己的資料」</b><span>→ 其他會員看不到你的資料</span></li></ol>
+</div>
+<p class="punch step" data-step="4">說詞只從「沒問題」的格子來。</p>
+<aside class="spk">說詞是對會員的承諾，落在第 1 格規則。每一句都要對得到工作頁上「沒問題」的一格，有證據。說錯一句，比不說更傷信任。回家後可以請 Claude 照他自己的工作頁寫。講到「你的密碼，連我們也看不到」時提醒：他有 Email＋密碼註冊，這句要等 Claude Code 確認密碼只存算出來的結果（第 24 頁），才能說。</aside>
+</section>
+
+<!-- ══ privacy law: five things ══ -->
+<section class="slide" id="s-law" data-t="法律要你做的五件事">
+<p class="eyebrow">03 · 你問的第二題 · 第 1 格規則</p>
+<h2>法律要你做的五件事</h2>
+<p class="lede" style="margin-bottom:22px">你的網站收了會員的名字、大頭照、Email，前四條就適用；開放付款後再加第五條。</p>
+<div class="law5">
+<div class="lr hi step" data-step="1"><p class="lw">R1 收資料時</p><p class="ld"><b>告訴會員收什麼、拿去做什麼</b><span>你是誰、為什麼收、收哪些、用多久／用在哪／給誰、他能查閱更正刪除、不給會怎樣<br>這就是隱私權政策要寫的</span></p><p class="la">第 8 條</p></div>
+<div class="lr step" data-step="2"><p class="lw">R2 用的時候</p><p class="ld"><b>只拿去做說過的事</b><span>會員拒絕收行銷，就要停</span></p><p class="la">第 20 條</p></div>
+<div class="lr step" data-step="2"><p class="lw">R3 平常</p><p class="ld"><b>好好保管，只有該看的人看得到</b><span>前面講的入口和資料，就是在做這一條</span></p><p class="la">修正前第 27 條</p></div>
+<div class="lr step" data-step="2"><p class="lw">R4 出事時</p><p class="ld"><b>查清楚，通知會員</b></p><p class="la">修正前第 12 條</p></div>
+<div class="lr step" data-step="2"><p class="lw">R5 開放付款後</p><p class="ld"><b>交易憑證至少留 5 年</b></p><p class="la">商業會計法第 38 條</p></div>
+</div>
+<p class="punch step" data-step="3">工作頁上的 R1～R5，就是這五條。</p>
+<aside class="spk">這五條跟他工作頁「規則」那一段的 R1～R5 一一對應，工作頁上看到的就是這張。先按 R1：隱私權政策要寫的六件事，其中「他能查閱、更正、刪除」是第 3 條的五項權利（查閱、拿副本、更正、要你停用、要你刪除），不能事先要會員放棄。再一次按出其他四條。R2 第 20 條：只在收的時候說過的目的裡用；拿去行銷，會員說不要就要停。R3 就是今天前半段講的入口和資料。R5 他還沒開放付款，開了才適用；會計憑證留 5 年，帳簿和財務報表要留 10 年。另外第 11 條：目的沒了或期限到了要刪，工作頁沒有單獨列，可以順口提。條文對過全國法規資料庫。修正的事要講清楚：2025 年 11 月 11 日修正的個資法還沒施行，施行日期由行政院定，法規資料庫標「未定」；修正後第 12 條多了「達到一定範圍要通報主管機關」，第 27 條整條刪掉、移到別處，新條文還沒查。所以這兩列寫「修正前」。這頁是最低要求，不是法律意見；隱私權政策回家可以請 Claude 照工作頁的盤點起稿，再自己確認。</aside>
+</section>
+<!-- ══ check before saying ══ -->
+<section class="slide" id="s-m1" data-t="對回你的網站：五條做到哪">
+<p class="eyebrow">03 · 你問的第二題 · 第 1 格規則</p>
+<h2>對回你的網站：五條現在做到哪</h2>
+<p class="lede" style="margin-bottom:22px">同樣五條，拿你的網站一條一條對。答案用第 16 頁那四種；要等工具查的，看工作頁。</p>
+<div class="law5 own">
+<div class="lr hi step" data-step="1"><p class="lw">R1 告訴會員</p><p class="ld"><b>/privacy 打開是 404，頁尾也沒有連結</b><span>12/10 從外面看到的</span></p><p class="la"><em class="t red">要處理</em>先補隱私權政策</p></div>
+<div class="lr step" data-step="2"><p class="lw">R2 只做說過的事</p><p class="ld"><b>從外面看不到</b><span>有沒有拿會員的 Email 做別的事</span></p><p class="la"><em class="t">要你回答</em>工作頁會問你</p></div>
+<div class="lr step" data-step="2"><p class="lw">R3 好好保管</p><p class="ld"><b>就是入口和資料那幾格</b></p><p class="la"><em class="t">看工作頁</em>那幾格的結果</p></div>
+<div class="lr step" data-step="2"><p class="lw">R4 出事通知</p><p class="ld"><b>就是第 28 頁那 8 題</b></p><p class="la"><em class="t">看工作頁</em>出事那段</p></div>
+<div class="lr step" data-step="2"><p class="lw">R5 交易憑證</p><p class="ld"><b>還沒開放付款</b></p><p class="la"><em class="t">不適用</em>開放付款後再看</p></div>
+</div>
+<p class="punch step" data-step="3">對不到「沒問題」的句子，先不要寫。</p>
+<aside class="spk">對回他自己的網站。只有 R1 是 12/10 實際看到的：/privacy 404、頁尾沒有連結，所以是「要處理」，第一件就是補隱私權政策，內容就是上一頁 R1 那六件事。其他四條是照「從外面看得到什麼」推的，不替工具下結論：R2 從外面看不到，工作頁會問他；R3、R4 就是前面講過的入口、資料和出事那段，看工作頁那幾格；R5 還沒開放付款，不適用。工具在第 13、14 頁就開跑了，講到這裡工作頁可能已經有結果，可以切過去對他自己的 R1～R5。最後的結論句把第二題收起來：說詞只寫對得到「沒問題」的。</aside>
+</section>
+
+
+<!-- ══ back to work ══ -->
+<section class="slide" id="s-back" data-t="換看你自己的工作頁">
+<p class="eyebrow">04 · 看結果，帶回家</p>
+<h2>範例看懂了，換看你自己的</h2>
+<div class="wsd ws2">
+<figure class="wsd-shot"><div class="wsd-bar"><i></i><i></i><i></i><span>範例的位置，你的長一樣</span></div><img src="assets/img/ws-demo-top.png" alt="範例工作頁：左邊是輪到你的事，右邊是建議先做的三件事"></figure>
+<ol class="wsd-notes"><li class="step" data-step="1"><b>切回 Claude Code</b><span>查完了，它會打開你的工作頁</span></li><li class="step" data-step="2"><b>先看右邊「建議先做的事」</b><span>後果最嚴重的三件，<br>就是你回家第一批要修的</span></li><li class="step" data-step="3"><b>再看左邊「輪到你」</b><span>要你回答的，今天能答的現場答；<br>要你登入看的，回家自己看</span></li></ol>
+</div>
+<p class="punch step" data-step="4">工作頁上每一格，都是今天講過的六格之一。</p>
+<aside class="spk">這頁是整堂的收成：工具在第 13、14 頁就開跑了，到這裡多半已經查完。請他切回 Claude Code，打開他自己的工作頁，照 A、B、C 看。B 那三件就是他回家第一批要修的，順便對回第 17 頁「後果嚴重的做到嚴」。C 裡要你回答的，像第 31 頁的 R2（有沒有拿 Email 做別的事），今天能答就現場答，回 Claude Code 說一聲。如果還沒查完：先口頭講回家怎麼做，再切回來看。回家怎麼做（口頭帶，不另做投影片）：從那三件開始，說「修」加編號（例如「修 E2」），它改之前會先問、一次改一件；後果輕的可以按「不修」寫理由；修完一批說「複查」；開放付款、加新功能之後再說一次「複查」；卡住就 LINE 傳工作頁上的編號過來。上課沒裝成 Claude Security 的話，回家照第 14 頁 C、D 兩步再裝：claude plugin marketplace add anthropics/claude-plugins-official，再 claude plugin install claude-security@claude-plugins-official -s local。下一頁是結尾，再後面是附錄。</aside>
+</section>
+
+<!-- ══ closing ══ -->
+<section class="slide closing" id="s-end" data-t="結尾">
+  <img class="big-lockup" src="assets/lockup-a.svg" alt="匯流顧問 CONFLUENCE">
+<aside class="spk">收尾：謝謝他，提醒卡住就 LINE 傳工作頁上的編號過來。後面是附錄，他問到才翻。</aside>
+</section>
+
+<!-- ══ appendix: quantum ══ -->
+<section class="slide deep" id="s-quantum" data-t="附錄：量子電腦">
+<p class="eyebrow">附錄 · 常被問到</p>
+<h2>量子電腦會不會破解我的網站？</h2>
+<div class="cols" style="grid-template-columns:1fr 1fr;gap:56px;margin-top:0">
+<div class="note"><span class="k">會擔心的原因</span>未來夠強的量子電腦，可能破解現在常用的公鑰加密。所以 NIST 在 2024 年 8 月公布了第一批量子電腦也破不了的加密標準。</div>
+<div class="note ok"><span class="k">你不用做什麼</span>Cloudflare 從 2022 年起，對所有網站（包含免費方案）預設開啟這種新的加密。訪客用新版的主流瀏覽器，就會用上。</div>
+</div>
+<p class="punch">你的網站在 Cloudflare 上，這件事 Cloudflare 已經處理了。</p>
+<aside class="spk">Cloudflare 說目前超過三分之二的瀏覽器流量已經用上後量子加密。來源見說明頁。</aside>
+</section>
+
+</div></div>
+<div id="hud">
+  <button id="prev" aria-label="上一頁">◀</button>
+  <button id="next" aria-label="下一頁">▶</button>
+  <span id="counter">1 / 1</span>
+  <span id="title"></span>
+  <span id="steps"></span>
+</div>
+<script src="assets/map.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/notes.js"></script>
+</body>
+</html>
