@@ -580,9 +580,8 @@ const endX = 0.965;
           </label>
         </div>
 
-        {/* Told before the data is sent: who, what for, where, who else sees it. Full text: privacy.astro.
-            #ref-note is shown only to people who came through a referral link (see getRef below). */}
-        <p class="su-pv">這些資料由余文皓收集，用來辦理報名、收款、課前聯絡和準備餐點，放在我租用的主機（日本東京），課程結束後保存 2 年，付款紀錄 5 年。刷卡由 Stripe 處理。<span id="ref-note" hidden>從推薦連結報名的，推薦人看得到你的姓名、付款日期和金額。</span>想查詢、更正或刪除，寫信給我就可以，細節在<a href="/zh-TW/privacy/" target="_blank">隱私權政策</a>。</p>
+        {/* Told before the data is sent: who, what for, where. What a referrer can see is only in the full text: privacy.astro (the author, 12/23). */}
+        <p class="su-pv">這些資料由余文皓收集，用來辦理報名、收款、課前聯絡和準備餐點，放在我租用的主機（日本東京），課程結束後保存 2 年，付款紀錄 5 年。刷卡由 Stripe 處理。想查詢、更正或刪除，寫信給我就可以，細節在<a href="/zh-TW/privacy/" target="_blank">隱私權政策</a>。</p>
         <p class="su-avail" id="availability-inline" hidden></p>
         <button type="submit" class="su-go" id="submit-btn"><span data-label>送出報名</span><b aria-hidden="true">→</b></button>
         <p class="su-after">送出後我會透過 LINE 或 email 主動與你聯繫</p>
@@ -860,8 +859,6 @@ const endX = 0.965;
       } catch (_) {}
       return '';
     }
-    // The referrer sees who paid and how much, so only referred visitors are told, before they submit.
-    document.getElementById('ref-note').hidden = !getRef();
 
     applyPricingToUI();
     // Local preview only, ignored outside dev: ?seats=3 (or 1, 0) shows the seats label, ?early=1 shows the early-bird price,
