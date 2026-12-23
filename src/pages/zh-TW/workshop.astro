@@ -576,12 +576,13 @@ const endX = 0.965;
         <div id="companions-wrapper" hidden>
           <label>同行者姓名 + Email<span id="companions-count-hint"></span><em>*</em>
             <textarea id="companions_info" name="companions_info" rows="4" placeholder="例：王小美 wang@example.com&#10;李大華 lee@example.com&#10;陳大衛 david@example.com"></textarea>
-            <small>課前我會分別聯繫每位學員</small>
+            <small>課前我會分別聯繫每位學員。幫別人報名，請先跟對方說一聲。</small>
           </label>
         </div>
 
-        {/* Told before the data is sent: who, what for, where, who else sees it, what happens if left empty. Full text: privacy.astro. */}
-        <p class="su-pv">這些資料由余文皓收集，用來辦理報名、收款、課前聯絡和準備餐點，放在我租用的主機（日本東京），課程結束後保存 2 年，付款紀錄 5 年。刷卡由 Stripe 處理；從推薦連結報名的，推薦人看得到你的姓名、付款日期和金額。標 * 的沒填就沒辦法報名。幫別人報名，請先跟對方說一聲。想查詢、更正或刪除，寫信給我就可以，細節在<a href="/zh-TW/privacy/" target="_blank">隱私權政策</a>。</p>
+        {/* Told before the data is sent: who, what for, where, who else sees it. Full text: privacy.astro.
+            #ref-note is shown only to people who came through a referral link (see getRef below). */}
+        <p class="su-pv">這些資料由余文皓收集，用來辦理報名、收款、課前聯絡和準備餐點，放在我租用的主機（日本東京），課程結束後保存 2 年，付款紀錄 5 年。刷卡由 Stripe 處理。<span id="ref-note" hidden>從推薦連結報名的，推薦人看得到你的姓名、付款日期和金額。</span>想查詢、更正或刪除，寫信給我就可以，細節在<a href="/zh-TW/privacy/" target="_blank">隱私權政策</a>。</p>
         <p class="su-avail" id="availability-inline" hidden></p>
         <button type="submit" class="su-go" id="submit-btn"><span data-label>送出報名</span><b aria-hidden="true">→</b></button>
         <p class="su-after">送出後我會透過 LINE 或 email 主動與你聯繫</p>
@@ -859,6 +860,8 @@ const endX = 0.965;
       } catch (_) {}
       return '';
     }
+    // The referrer sees who paid and how much, so only referred visitors are told, before they submit.
+    document.getElementById('ref-note').hidden = !getRef();
 
     applyPricingToUI();
     // Local preview only, ignored outside dev: ?seats=3 (or 1, 0) shows the seats label, ?early=1 shows the early-bird price,
