@@ -68,7 +68,7 @@ Anthropic 認證體系目前共五張。根據 Anthropic 夥伴學習平台 Part
 | [Associate - Foundations](https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification)（CCAO-F） | 70（60 計分） | 工作上常用 Claude，不用寫程式 | $99 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
 | [Developer - Foundations](https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification)（CCDV-F） | 70（60 計分） | 1–5 年軟體工程＋半年 Claude 實作 | $125 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
 | [Developer - Professional](https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification)（CCDV-P） | 70（60 計分） | 在正式環境部署過會用工具的 agent（沒寫年資） | $175 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) |
-| [Architect - Foundations](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification)（CCAR-F） | 60 | 半年 Claude 實作（API、SDK、MCP） | $125 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) |
+| [Architect - Foundations](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification)（CCAR-F） | 60 | 半年 Claude 實作（API、SDK、MCP） | $125 | [PDF](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf) |
 | [Architect - Professional](https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification)（CCAR-P） | 70（60 計分） | 3 年架構或平台工程＋半年在正式環境用 Claude | $175 | [PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) |
 
 70 題的考試裡有 10 題不計分，混在其他題目裡，不會標出是哪幾題。
@@ -242,7 +242,7 @@ CCDV-P 的指南沒有寫年資，CCDV-F、CCAR-F、CCAR-P 都寫了經驗要多
 
 ### CCAR-F：agent 架構佔最多，題目都包在情境裡
 
-[CCAR-F](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) 是最早推出的一張，60 題，出題邏輯分兩層。**5 個領域**管「考什麼」，最重的是「Agent 架構與協調」（Agentic Architecture & Orchestration），27%。每個領域底下還拆出一條條能力描述，寫考生要會做什麼，指南裡全文列出。
+[CCAR-F](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf) 是最早推出的一張，60 題，出題邏輯分兩層。**5 個領域**管「考什麼」，最重的是「Agent 架構與協調」（Agentic Architecture & Orchestration），27%。每個領域底下還拆出一條條能力描述，寫考生要會做什麼，指南裡全文列出。
 
 <figure class="fg fg-bars">
 <p class="fg-h">CCAR-F 各領域配分（60 題）</p>
