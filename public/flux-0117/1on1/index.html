@@ -1207,7 +1207,7 @@
   .folder3 .fd{font-size:28px;color:var(--body);line-height:1.45;}
 
 /* ---- 1:1 V3.0 流程（2026-12-30）---- */
-.map5{display:grid;grid-template-columns:.8fr 1.25fr 1fr 1fr .9fr;gap:16px;margin-top:40px;}
+.map5{display:grid;grid-template-columns:.95fr 1.25fr 1fr 1fr .9fr;gap:16px;margin-top:40px;}
 .map5 .m{border:2px solid var(--hair);border-top:5px solid var(--ink);padding:28px 26px;display:flex;flex-direction:column;gap:12px;}
 .map5 .m.on{border-color:var(--accent);border-top-color:var(--accent);background:var(--terra-tint);}
 .map5 .m-n{font-family:var(--mono);font-size:22px;color:var(--muted);}
@@ -1250,6 +1250,11 @@
 .v3 .demo{font-size:26px;margin-bottom:0;} .v3 .say{font-size:32px;} .v3 .say.on{font-size:36px;} .v3 .bar span{font-size:31px;padding:14px 26px;}
 .v3 .map5{margin-top:56px;} .v3 .map5 .m{padding:36px 28px 32px;min-height:430px;} .v3 .map5 .m-n{font-size:28px;} .v3 .map5 .m-h{font-size:41px;} .v3 .map5 .m-d{font-size:30px;} .v3 .map5 .m-t{font-size:26px;}
 .v3 .method-punch{margin-top:40px;padding:38px 46px;font-size:36px;} .v3 .method-punch .mp-hook{font-size:42px;}
+.ovw{display:grid;grid-template-columns:560px 1fr 420px 1fr 560px;margin-top:34px;}
+.ovw .pic{height:372px;display:flex;align-items:flex-end;} .ovw .pic img{max-width:100%;max-height:100%;display:block;}
+.ovw .x{align-self:start;margin-top:152px;text-align:center;font-size:52px;color:var(--accent);font-weight:700;}
+.ovw .w{font-size:26px;color:var(--muted);margin-top:22px;} .ovw .h{font-family:var(--head);font-weight:900;font-size:44px;line-height:1.3;color:var(--ink);margin:2px 0 10px;} .ovw .h.on{color:var(--accent-deep);}
+.ovw .d{font-size:28px;line-height:1.5;color:var(--body);} .ovw-foot{margin-top:28px;padding-top:22px;border-top:2px solid var(--ink);font-size:31px;color:var(--ink);}
 .duo{display:grid;grid-template-columns:1fr 150px 1fr;align-items:stretch;margin-top:44px;}
 .duo .b{border:2px solid var(--hair);border-top:5px solid var(--accent);padding:28px 38px 32px;}
 .duo .w{font-size:28px;color:var(--muted);} .duo .h{font-family:var(--head);font-weight:900;font-size:50px;color:var(--ink);margin:2px 0 14px;}
@@ -1287,28 +1292,28 @@
     <div style="flex:1.4"></div>
     <div class="meta"><div class="lecturer">講師　余文皓</div><div>用 AI 建你的個人指揮中心 · 2027/1/17 竹北</div></div>
   </section>
-  <section class="slide v3" data-label="02 今天走完一圈">
+  <section class="slide v3" data-label="02 全貌">
+    <div class="eyebrow"><span class="dot"></span><span class="num">今天</span><span class="rule"></span><span>先看全貌</span></div>
+    <div style="height:18px"></div>
+    <div class="title">今天過後，你會有<span class="accent">兩個助手</span>。</div>
+    <div class="ovw">
+<div><div class="pic"><img src="img/ov-duet.webp" alt="你在路上，Duet 拿著日報走過來找你"></div><div class="w">在外面，手機就能用</div><div class="h">Duet 來找你</div><div class="d">早上帶著日報來，晚上陪你收工。<br>它看得到 FLUX 頁、你的信箱和行事曆。</div></div><div class="x">⇄</div>
+<div><div class="pic"><img src="img/ov-page.webp" alt="FLUX 頁：日曆、任務清單和 12 週的格子"></div><div class="w">兩個助手共用</div><div class="h on">FLUX 頁</div><div class="d">一個網頁，放目標、這週的任務、每天的日報。</div></div><div class="x">⇄</div>
+<div><div class="pic"><img src="img/ov-claude.webp" alt="你坐在電腦前，Claude 在旁邊陪你做"></div><div class="w">在電腦前</div><div class="h">Claude 陪你做</div><div class="d">打開電腦去找它，一起寫東西、改檔案。<br>它看得到 FLUX 頁和 FLUX 資料夾。</div></div>
+</div><div class="ovw-foot">資料夾在你的電腦，FLUX 頁在你的 Claude 帳號，<b>都是你自己的</b>。</div>
+    <div class="slide-num">2 / 24</div><div class="footer-mark">今天</div>
+  </section>
+  <section class="slide v3" data-label="03 今天走完一圈">
     <div class="eyebrow"><span class="dot"></span><span class="num">今天</span><span class="rule"></span><span>45 分鐘 · 走完一圈</span></div>
     <div style="height:18px"></div>
     <div class="title">今天走完一圈，<span class="accent">明天早上就開始用</span>。</div>
     <div class="map5">
-<div class="m"><div class="m-n">1</div><div class="m-h">裝好</div><div class="m-d">你的 FLUX 資料夾，和 Claude 桌面版。</div><div class="m-t">約 10 分鐘</div></div>
-<div class="m on"><div class="m-n">2</div><div class="m-h">從願景走到今天</div><div class="m-d">三年後想過的一天，變成 12 週的目標、這週三件事、今天一件事。</div><div class="m-t">約 15 分鐘</div></div>
+<div class="m"><div class="m-n">1</div><div class="m-h">裝好</div><div class="m-d">你的 FLUX<br>資料夾，和<br>Claude 桌面版。</div><div class="m-t">約 10 分鐘</div></div>
+<div class="m on"><div class="m-n">2</div><div class="m-h">從願景走到今天</div><div class="m-d">三年後想過的一天，<br>變成 12 週的目標、<br>這週三件事、<br>今天一件事。</div><div class="m-t">約 15 分鐘</div></div>
 <div class="m"><div class="m-n">3</div><div class="m-h">建 FLUX 頁</div><div class="m-d">目標、任務、日報都在這一頁。</div><div class="m-t">約 5 分鐘</div></div>
-<div class="m"><div class="m-n">4</div><div class="m-h">接上 Duet</div><div class="m-d">它讀你的 FLUX 頁，當場寫第一份日報。</div><div class="m-t">約 10 分鐘</div></div>
-<div class="m"><div class="m-n">5</div><div class="m-h">練一次收工</div><div class="m-d">把今天做的記下來。</div><div class="m-t">約 5 分鐘</div></div>
+<div class="m"><div class="m-n">4</div><div class="m-h">接上 Duet</div><div class="m-d">它讀你的<br>FLUX 頁，當場寫<br>第一份日報。</div><div class="m-t">約 10 分鐘</div></div>
+<div class="m"><div class="m-n">5</div><div class="m-h">練一次收工</div><div class="m-d">把今天做的<br>記下來。</div><div class="m-t">約 5 分鐘</div></div>
 </div><div class="method-punch"><span class="mp-hook">明天早上 07:30</span><span class="mp-rest">Duet 會帶著日報來找你，回它幾題，就開始一天。</span></div>
-    <div class="slide-num">2 / 24</div><div class="footer-mark">今天</div>
-  </section>
-  <section class="slide v3" data-label="03 三樣東西">
-    <div class="eyebrow"><span class="dot"></span><span class="num">今天</span><span class="rule"></span><span>會多三樣東西</span></div>
-    <div style="height:18px"></div>
-    <div class="title">今天會多三樣東西，<span class="accent">都是你自己的</span>。</div>
-    <div class="trio">
-<div class="b"><div class="w">在你的電腦上</div><div class="h">FLUX 資料夾</div><div class="d">放你的檔案、願景和計畫的全文。<br><br><b>Claude</b> 是電腦前的助手，在這裡陪你做事，做完把進度記到 FLUX 頁。</div></div><div class="x">⇄</div>
-<div class="b on"><div class="w">在你的 Claude 帳號裡</div><div class="h">FLUX 頁</div><div class="d">一個網頁，放你的目標、這週的任務、每天的日報。<br><br>兩個助手都讀這一頁，手機也打得開。</div></div><div class="x">⇄</div>
-<div class="b"><div class="w">在手機和瀏覽器裡</div><div class="h">Duet</div><div class="d">隨身的助手，會主動來找你。早上寫日報、晚上陪你收工。<br><br>它看不到你的電腦，只看 FLUX 頁，和你接上的信箱、行事曆。</div></div>
-</div>
     <div class="slide-num">3 / 24</div><div class="footer-mark">今天</div>
   </section>
   <section class="slide v3 has-shots" data-label="04 放好資料夾">
