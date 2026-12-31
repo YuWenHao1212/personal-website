@@ -1,4 +1,4 @@
-/* Slide 17: fill the two blanks of the text for Duet.
+/* Slide 19: fill the two blanks of the text for Duet.
  * Everything stays in this page; nothing is sent or stored. Copying works at any
  * time: a blank that is still empty keeps its 【…】 so the student can replace it later. */
 (function () {
