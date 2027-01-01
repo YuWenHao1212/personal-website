@@ -2034,10 +2034,14 @@ const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
     /* phone: by day the star's label (方向 / NORTH STAR) ran into 「我是余文皓。」 — keep the star, drop the label (10/9, the author's word).
        The night label on the first screen stays. */
     .cv-star span.d { display: none; }
+    /* 1/1: NORTH STAR ran to the screen's edge, and past it on a 375px phone (same spacing as the English page) */
+    .cv-star span.n { letter-spacing: 0.12em; }
     /* phone, 10/9: a last character alone on a line (「順序／讀」, the featured title's 「現／場」), ring captions too small to read,
        and half a screen of nothing where two same-coloured sections meet. */
     .hp .nb { white-space: nowrap; }
     .s2-map .lab .en { display: none; }
+    /* 1/1: without "01 · FOCUS" the centre label fits inside its ring, so its backing box would only cut the ring (same as the English page) */
+    .s2-map .lab[data-lab='focus'] rect { display: none; }
     .s2 { padding-bottom: var(--space-7); }
     .tl { padding-top: var(--space-7); }
     .s1, .s2-grid, .mk, .mk-grid, .tl-grid, .tl-grid a { grid-template-columns: 1fr; }
